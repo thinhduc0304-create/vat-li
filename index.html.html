@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Thi Vật Lí 12 — Đề Thi Thử Đồng Tháp 2027</title>
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Khởi tạo theme sớm để tránh nhấp nháy -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('vl12_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* Tùy chỉnh thanh cuộn gọn gàng */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); }
+    body { -webkit-tap-highlight-color: transparent; }
+    /* Biến màu cho SVG thích ứng Light/Dark */
+    :root {
+      --svg-water: rgba(56, 189, 248, 0.25);
+      --svg-hot: rgba(248, 113, 113, 0.28);
+      --svg-oil: rgba(250, 204, 21, 0.30);
+      --svg-foam: rgba(148, 163, 184, 0.25);
+      --svg-ice: rgba(186, 230, 253, 0.55);
+      --svg-accent: #4f46e5;
+      --svg-muted: #64748b;
+      --svg-bg: #ffffff;
+    }
+    .dark {
+      --svg-water: rgba(56, 189, 248, 0.22);
+      --svg-hot: rgba(248, 113, 113, 0.25);
+      --svg-oil: rgba(250, 204, 21, 0.22);
+      --svg-foam: rgba(148, 163, 184, 0.22);
+      --svg-ice: rgba(125, 211, 252, 0.30);
+      --svg-accent: #818cf8;
+      --svg-muted: #94a3b8;
+      --svg-bg: #1e293b;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-brand-200 dark:selection:bg-brand-900">
+
+  <!-- ==================== HEADER CỐ ĐỊNH ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Trái: Logo hoặc nút Quay lại -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="btn-back-home" onclick="handleBackHome()" class="hidden p-2 -ml-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Về chọn đề">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+          VL12
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-title" class="font-bold text-sm sm:text-base leading-tight truncate">Ôn Thi Vật Lí 12</h1>
+          <p id="header-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Sở GD&amp;ĐT Đồng Tháp • 2027</p>
+        </div>
+      </div>
+
+      <!-- Phải: Đồng hồ (khi làm bài) + Nút Sáng/Tối -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="header-timer" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-semibold tabular-nums border border-slate-200 dark:border-slate-700">
+          <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timer-text">00:00</span>
+        </div>
+
+        <button id="btn-header-submit" onclick="requestSubmit()" class="hidden px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+          Nộp bài
+        </button>
+
+        <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition active:scale-95" title="Chuyển Sáng / Tối">
+          <!-- Icon Mặt trời (hiện ở Dark mode) -->
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <!-- Icon Mặt trăng (hiện ở Light mode) -->
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MÀN HÌNH 1: CHỌN ĐỀ ==================== -->
+  <main id="view-home" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10">
+    <!-- Banner giới thiệu -->
+    <div class="mb-6 sm:mb-8 rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 dark:from-brand-700 dark:to-slate-900 p-5 sm:p-8 text-white shadow-lg">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium mb-3">
+        <span>✨ Chương trình GDPT 2018</span>
+        <span>•</span>
+        <span>Thang điểm 8,5</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-2">Bộ 5 Đề Thi Thử Vật Lí 12</h2>
+      <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+        Tổng hợp đầy đủ <strong>Phần I</strong> (18 câu trắc nghiệm nhiều lựa chọn) và <strong>Phần II</strong> (4 câu đúng/sai — 16 ý) kèm hình vẽ thí nghiệm &amp; giải thích chi tiết.
+      </p>
+    </div>
+
+    <!-- Bảng cài đặt chế độ làm bài -->
+    <section class="mb-6 sm:mb-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Tùy chọn khi bắt đầu làm bài</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Chế độ -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Chế độ làm bài</label>
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+            <button id="opt-mode-practice" onclick="setGlobalSetting('mode', 'practice')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Luyện tập
+            </button>
+            <button id="opt-mode-exam" onclick="setGlobalSetting('mode', 'exam')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Thi thử
+            </button>
+          </div>
+          <p id="opt-mode-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Chọn đáp án là chấm ngay kèm giải thích.</p>
+        </div>
+
+        <!-- Đồng hồ (khi Thi thử) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Đồng hồ (chế độ Thi thử)</label>
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+            <button id="opt-timer-up" onclick="setGlobalSetting('timerType', 'up')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Đếm xuôi
+            </button>
+            <button id="opt-timer-down" onclick="setGlobalSetting('timerType', 'down')" class="py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+              40 phút
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Tự động nộp bài khi hết giờ nếu chọn đếm ngược.</p>
+        </div>
+
+        <!-- Đảo câu hỏi -->
+        <div class="flex flex-col justify-between">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Thứ tự câu hỏi</label>
+          <button onclick="toggleShuffle()" class="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+            <span class="text-xs sm:text-sm font-semibold">Đảo thứ tự câu hỏi</span>
+            <span id="shuffle-switch" class="w-10 h-6 rounded-full bg-slate-300 dark:bg-slate-600 p-0.5 transition-colors flex items-center">
+              <span id="shuffle-knob" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform"></span>
+            </span>
+          </button>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Mặc định tắt để khớp thứ tự đề gốc.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh sách 5 thẻ đề -->
+    <div id="exam-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <!-- Render bằng JS -->
+    </div>
+
+    <!-- Ghi chú quy tắc chấm điểm -->
+    <div class="mt-8 rounded-2xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+      <strong class="text-slate-800 dark:text-slate-200">Cách tính điểm chuẩn Bộ GD&amp;ĐT (GDPT 2018):</strong>
+      Phần I (18 câu): mỗi câu đúng <strong>0,25đ</strong> (tối đa 4,5đ).
+      Phần II (4 câu × 4 ý): đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong> (tối đa 4,0đ).
+      Tổng điểm tối đa: <strong>8,5 điểm</strong>.
+    </div>
+  </main>
+
+  <!-- ==================== MÀN HÌNH 2: LÀM BÀI ==================== -->
+  <main id="view-quiz" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 lg:pb-10">
+    <!-- Thanh trạng thái chế độ & bộ lọc -->
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="quiz-mode-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-200">
+          Luyện tập
+        </span>
+        <span id="quiz-progress-text" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+          Đã làm: 0/22 câu
+        </span>
+        <span id="quiz-retry-badge" class="hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+          Chế độ: Làm lại câu sai
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-switch-mode" onclick="toggleCurrentExamMode()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Đổi chế độ
+        </button>
+      </div>
+    </div>
+
+    <!-- Thẻ Kết Quả (hiện sau khi nộp bài) -->
+    <section id="result-card" class="hidden mb-6 rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-500/30 dark:border-brand-500/40 p-5 sm:p-7 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">Kết quả bài làm</p>
+          <h2 id="result-title" class="text-xl sm:text-2xl font-extrabold">Hoàn thành Đề số 01</h2>
+          <p id="result-time" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Thời gian làm bài: 12:30</p>
+        </div>
+        <div class="flex items-baseline gap-1.5 bg-brand-50 dark:bg-brand-950/60 px-5 py-3 rounded-2xl border border-brand-200 dark:border-brand-800 self-start sm:self-auto">
+          <span id="result-score" class="text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400 tabular-nums">0,00</span>
+          <span class="text-base sm:text-lg font-bold text-slate-500 dark:text-slate-400">/ 8,5</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-center">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Phần I (đúng)</div>
+          <div id="res-p1-count" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0 / 18</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-center">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Điểm Phần I</div>
+          <div id="res-p1-score" class="text-lg font-extrabold text-slate-800 dark:text-slate-100 mt-0.5">0,00đ</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-center">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Phần II (ý đúng)</div>
+          <div id="res-p2-count" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0 / 16</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-center">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Điểm Phần II</div>
+          <div id="res-p2-score" class="text-lg font-extrabold text-slate-800 dark:text-slate-100 mt-0.5">0,00đ</div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc & nút hành động -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 self-start">
+          <button id="filter-all" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Tất cả</button>
+          <button id="filter-wrong" onclick="setReviewFilter('wrong')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Chỉ câu sai</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" onclick="startRetryWrong()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            Làm lại câu sai
+          </button>
+          <button onclick="requestResetExam()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition active:scale-95">
+            Làm lại từ đầu
+          </button>
+          <button onclick="goHome()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition active:scale-95">
+            Về chọn đề
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout 2 cột trên Desktop: Nội dung câu hỏi + Sidebar điều hướng -->
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      <!-- Cột trái: Danh sách câu hỏi -->
+      <div class="flex-1 w-full min-w-0 space-y-6">
+        <!-- Phần I -->
+        <div id="section-part1">
+          <div class="mb-3 px-1">
+            <h3 class="text-base sm:text-lg font-extrabold text-brand-700 dark:text-brand-300">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Thí sinh trả lời từ câu 1 đến câu 18. Mỗi câu hỏi chỉ chọn một phương án.</p>
+          </div>
+          <div id="part1-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Phần II -->
+        <div id="section-part2" class="pt-2">
+          <div class="mb-3 px-1">
+            <h3 class="text-base sm:text-lg font-extrabold text-brand-700 dark:text-brand-300">PHẦN II. Câu trắc nghiệm đúng sai</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, chọn đúng hoặc sai.</p>
+          </div>
+          <div id="part2-container" class="space-y-5"></div>
+        </div>
+
+        <!-- Nút nộp bài cuối trang -->
+        <div id="bottom-submit-wrap" class="pt-4 flex justify-center">
+          <button onclick="requestSubmit()" class="w-full sm:w-auto min-w-[240px] py-3.5 px-8 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg shadow-brand-600/20 transition active:scale-95">
+            Nộp bài &amp; Xem kết quả
+          </button>
+        </div>
+      </div>
+
+      <!-- Cột phải: Sidebar cố định trên Desktop -->
+      <aside class="hidden lg:block w-72 shrink-0 sticky top-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <div id="desktop-nav-content"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Nút nổi mở bảng câu hỏi trên Mobile -->
+  <button id="btn-mobile-nav" onclick="openMobileNav()" class="hidden lg:hidden fixed bottom-5 right-4 z-30 flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-brand-600 text-white font-bold text-sm shadow-xl active:scale-95 transition">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Câu hỏi</span>
+  </button>
+
+  <!-- Drawer/Modal bảng câu hỏi trên Mobile -->
+  <div id="mobile-nav-modal" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div onclick="closeMobileNav()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="absolute bottom-0 left-0 right-0 max-h-[82vh] bg-white dark:bg-slate-900 rounded-t-3xl p-5 overflow-y-auto shadow-2xl border-t border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-4"></div>
+      <div id="mobile-nav-content"></div>
+      <button onclick="closeMobileNav()" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận tùy chỉnh (thay thế confirm/alert) -->
+  <div id="dialog-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeDialog()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <h3 id="dialog-title" class="text-lg font-extrabold mb-2">Xác nhận</h3>
+      <p id="dialog-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="dialog-cancel" onclick="closeDialog()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition">Hủy</button>
+        <button id="dialog-confirm" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo ngắn -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg transition-all"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. HÌNH VẼ SVG MINH HỌA THÍ NGHIỆM (exp1 -> exp5)
+       ========================================================================= */
+    const DIAGRAMS = {
+      exp1: `
+        <svg viewBox="0 0 420 210" class="w-full max-w-md mx-auto h-auto text-slate-800 dark:text-slate-200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Nguồn điện -->
+          <rect x="85" y="14" width="66" height="28" rx="6" fill="var(--svg-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="118" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Nguồn điện</text>
+          <!-- Dây dẫn -->
+          <path d="M105 42 V108 M131 42 V108" stroke="currentColor" stroke-width="1.8"/>
+          <!-- Cốc nhiệt lượng kế -->
+          <rect x="55" y="74" width="150" height="106" rx="6" stroke="currentColor" stroke-width="2.2"/>
+          <!-- Nước trong cốc -->
+          <rect x="57" y="96" width="146" height="82" rx="4" fill="var(--svg-water)"/>
+          <line x1="57" y1="96" x2="203" y2="96" stroke="var(--svg-accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <!-- Dây điện trở (lò xo) -->
+          <path d="M105 108 L105 118 L113 123 L97 130 L113 137 L97 144 L113 151 L105 156 L105 164 L131 164 L131 108" stroke="var(--svg-accent)" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Nhiệt kế -->
+          <rect x="158" y="54" width="8" height="94" rx="4" fill="var(--svg-bg)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="162" cy="152" r="6" fill="#ef4444" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="162" y1="146" x2="162" y2="106" stroke="#ef4444" stroke-width="2"/>
+          <!-- Que khuấy -->
+          <line x1="184" y1="58" x2="184" y2="162" stroke="currentColor" stroke-width="2"/>
+          <line x1="174" y1="162" x2="194" y2="162" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Nhãn bên trái -->
+          <text x="130" y="196" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Nước trong nhiệt lượng kế</text>
+          <text x="12" y="138" font-size="10" fill="var(--svg-muted)">Dây</text>
+          <text x="12" y="150" font-size="10" fill="var(--svg-muted)">điện trở</text>
+          <line x1="49" y1="142" x2="94" y2="138" stroke="var(--svg-muted)" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="162" y="48" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Nhiệt kế</text>
+          <text x="210" y="64" font-size="10" fill="var(--svg-muted)">Que khuấy</text>
+          <!-- Đồng hồ bấm giây -->
+          <circle cx="322" cy="84" r="28" fill="var(--svg-bg)" stroke="currentColor" stroke-width="2"/>
+          <rect x="317" y="49" width="10" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="322" y1="84" x2="322" y2="66" stroke="var(--svg-accent)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="322" y1="84" x2="336" y2="90" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="322" cy="84" r="2.2" fill="currentColor"/>
+          <text x="322" y="126" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Đồng hồ bấm giây</text>
+          <!-- Cân điện tử -->
+          <rect x="278" y="154" width="88" height="24" rx="5" fill="var(--svg-bg)" stroke="currentColor" stroke-width="2"/>
+          <rect x="292" y="147" width="60" height="7" rx="2" fill="var(--svg-foam)" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="304" y="160" width="36" height="12" rx="2" fill="var(--svg-foam)"/>
+          <text x="322" y="170" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">0.0 g</text>
+          <text x="322" y="194" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Cân điện tử</text>
+        </svg>`,
+      exp2: `
+        <svg viewBox="0 0 380 210" class="w-full max-w-sm mx-auto h-auto text-slate-800 dark:text-slate-200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="foamPat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+            </pattern>
+          </defs>
+          <!-- Cốc thủy tinh lớn -->
+          <rect x="75" y="64" width="210" height="120" rx="6" stroke="currentColor" stroke-width="2.2"/>
+          <!-- Lớp xốp lót hai bên và đáy -->
+          <rect x="77" y="66" width="16" height="116" fill="url(#foamPat)" stroke="var(--svg-muted)" stroke-width="0.8"/>
+          <rect x="267" y="66" width="16" height="116" fill="url(#foamPat)" stroke="var(--svg-muted)" stroke-width="0.8"/>
+          <rect x="93" y="166" width="174" height="16" fill="url(#foamPat)" stroke="var(--svg-muted)" stroke-width="0.8"/>
+          <!-- Nước lạnh trong cốc lớn -->
+          <rect x="93" y="88" width="174" height="78" fill="var(--svg-water)"/>
+          <!-- Lon nhôm nhỏ chứa nước nóng -->
+          <rect x="136" y="76" width="88" height="90" rx="4" fill="var(--svg-bg)" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="138" y="96" width="84" height="68" fill="var(--svg-hot)"/>
+          <!-- Nắp đậy lon nhôm -->
+          <rect x="131" y="70" width="98" height="7" rx="2" fill="var(--svg-foam)" stroke="currentColor" stroke-width="1.8"/>
+          <!-- Nhiệt kế (1) cắm vào lon nhôm -->
+          <rect x="176" y="34" width="8" height="106" rx="4" fill="var(--svg-bg)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="180" cy="144" r="5.5" fill="#ef4444" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="180" y1="138" x2="180" y2="80" stroke="#ef4444" stroke-width="2"/>
+          <text x="180" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">(1)</text>
+          <!-- Nhiệt kế (2) cắm vào nước lạnh -->
+          <rect x="110" y="34" width="8" height="108" rx="4" fill="var(--svg-bg)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="114" cy="146" r="5.5" fill="#3b82f6" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="114" y1="140" x2="114" y2="108" stroke="#3b82f6" stroke-width="2"/>
+          <text x="114" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">(2)</text>
+          <!-- Nhãn -->
+          <text x="180" y="200" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Lon nhôm chứa nước nóng</text>
+          <text x="295" y="122" font-size="10.5" fill="var(--svg-muted)">Nước lạnh</text>
+          <line x1="255" y1="118" x2="292" y2="118" stroke="var(--svg-muted)" stroke-width="1"/>
+          <text x="295" y="176" font-size="10.5" fill="var(--svg-muted)">Xốp</text>
+          <line x1="278" y1="173" x2="292" y2="173" stroke="var(--svg-muted)" stroke-width="1"/>
+        </svg>`,
+      exp3: `
+        <svg viewBox="0 0 380 190" class="w-full max-w-sm mx-auto h-auto text-slate-800 dark:text-slate-200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bình 1 (lắc) -->
+          <rect x="64" y="42" width="52" height="10" rx="2" fill="var(--svg-foam)" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="52" y="52" width="76" height="106" rx="8" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="58" y="58" width="64" height="94" rx="4" stroke="var(--svg-muted)" stroke-width="1.2"/>
+          <rect x="60" y="94" width="60" height="56" rx="2" fill="var(--svg-water)"/>
+          <text x="90" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Nước</text>
+          <!-- Dấu lắc -->
+          <path d="M40 76 C34 88 34 100 40 112" stroke="var(--svg-accent)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M140 76 C146 88 146 100 140 112" stroke="var(--svg-accent)" stroke-width="2" stroke-linecap="round"/>
+          <text x="90" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bình 1 (lắc)</text>
+          <!-- Bình 2 (không lắc) -->
+          <rect x="196" y="42" width="52" height="10" rx="2" fill="var(--svg-foam)" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="184" y="52" width="76" height="106" rx="8" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="190" y="58" width="64" height="94" rx="4" stroke="var(--svg-muted)" stroke-width="1.2"/>
+          <rect x="192" y="94" width="60" height="56" rx="2" fill="var(--svg-water)"/>
+          <text x="222" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Nước</text>
+          <text x="222" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bình 2 (không lắc)</text>
+          <!-- Nhiệt kế điện tử -->
+          <rect x="310" y="46" width="16" height="44" rx="5" fill="var(--svg-foam)" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="313" y="56" width="10" height="22" rx="1.5" fill="var(--svg-bg)"/>
+          <line x1="318" y1="90" x2="318" y2="152" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <text x="318" y="34" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Nhiệt kế</text>
+        </svg>`,
+      exp4: `
+        <svg viewBox="0 0 420 205" class="w-full max-w-md mx-auto h-auto text-slate-800 dark:text-slate-200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Nguồn điện -->
+          <rect x="176" y="12" width="68" height="28" rx="6" fill="var(--svg-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="210" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Nguồn điện</text>
+          <!-- Dây dẫn sang 2 bình -->
+          <path d="M176 22 H84 V108 M176 30 H102 V108" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M244 22 H336 V108 M244 30 H318 V108" stroke="currentColor" stroke-width="1.6"/>
+          <!-- Bình trái: Nước -->
+          <rect x="44" y="72" width="128" height="104" rx="6" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="46" y="96" width="124" height="78" rx="4" fill="var(--svg-water)"/>
+          <path d="M84 108 V116 L91 121 L77 127 L91 133 L77 139 L84 144 V154 H102 V108" stroke="var(--svg-accent)" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="128" y="54" width="7" height="90" rx="3.5" fill="var(--svg-bg)" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="131.5" cy="147" r="4.5" fill="#ef4444" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="152" y1="58" x2="152" y2="156" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="144" y1="156" x2="160" y2="156" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="108" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Nước</text>
+          <!-- Bình phải: Dầu ăn -->
+          <rect x="248" y="72" width="128" height="104" rx="6" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="250" y="96" width="124" height="78" rx="4" fill="var(--svg-oil)"/>
+          <path d="M318 108 V116 L325 121 L311 127 L325 133 L311 139 L318 144 V154 H336 V108" stroke="var(--svg-accent)" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="284" y="54" width="7" height="90" rx="3.5" fill="var(--svg-bg)" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="287.5" cy="147" r="4.5" fill="#ef4444" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="266" y1="58" x2="266" y2="156" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="258" y1="156" x2="274" y2="156" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="312" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Dầu ăn</text>
+          <!-- Chú thích nhỏ -->
+          <text x="210" y="128" text-anchor="middle" font-size="10" fill="var(--svg-muted)">cùng m, P, t</text>
+        </svg>`,
+      exp5: `
+        <svg viewBox="0 0 380 220" class="w-full max-w-sm mx-auto h-auto text-slate-800 dark:text-slate-200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Nguồn điện -->
+          <rect x="160" y="10" width="60" height="24" rx="5" fill="var(--svg-bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="190" y="26" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Nguồn</text>
+          <!-- Dây dẫn vào Phễu A -->
+          <path d="M160 18 H92 V62 M160 26 H108 V62" stroke="currentColor" stroke-width="1.6"/>
+          <!-- Phễu A -->
+          <polygon points="48,46 152,46 110,120 90,120" fill="var(--svg-ice)" stroke="currentColor" stroke-width="2"/>
+          <rect x="92" y="120" width="16" height="22" stroke="currentColor" stroke-width="1.8"/>
+          <!-- Đá cục trong phễu A -->
+          <rect x="64" y="54" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="122" y="54" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="74" y="72" width="11" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="115" y="72" width="11" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <!-- Dây điện trở trong phễu A -->
+          <path d="M92 62 V70 L100 75 L88 81 L100 87 L88 93 L100 99 L94 104 V110 H108 V62" stroke="var(--svg-accent)" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Giọt nước -->
+          <circle cx="100" cy="149" r="2.2" fill="#0ea5e9"/>
+          <!-- Cốc hứng A -->
+          <rect x="68" y="156" width="64" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+          <rect x="70" y="172" width="60" height="22" rx="2" fill="var(--svg-water)"/>
+          <text x="100" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Phễu A</text>
+          <!-- Phễu B -->
+          <polygon points="228,46 332,46 290,120 270,120" fill="var(--svg-ice)" stroke="currentColor" stroke-width="2"/>
+          <rect x="272" y="120" width="16" height="22" stroke="currentColor" stroke-width="1.8"/>
+          <!-- Đá cục trong phễu B -->
+          <rect x="246" y="54" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="266" y="54" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="286" y="54" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="304" y="54" width="11" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="258" y="72" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="278" y="72" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="296" y="72" width="11" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="270" y="90" width="12" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <rect x="286" y="90" width="10" height="10" rx="2" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="1"/>
+          <!-- Cốc hứng B -->
+          <rect x="248" y="156" width="64" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+          <rect x="250" y="182" width="60" height="12" rx="2" fill="var(--svg-water)"/>
+          <text x="280" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Phễu B</text>
+          <!-- Nhãn giữa -->
+          <text x="190" y="86" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Nước đá</text>
+          <text x="190" y="180" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Cốc hứng</text>
+        </svg>`
+    };
+
+    /* =========================================================================
+       2. DỮ LIỆU ĐẦY ĐỦ 5 ĐỀ THI (90 CÂU PHẦN I + 20 CÂU PHẦN II)
+       ========================================================================= */
+    const EXAMS = [
+      {
+        id: 'de1',
+        title: 'Đề số 01',
+        part1: [
+          { n: 1, q: 'Theo mô hình động học phân tử, các phân tử cấu tạo nên chất', o: ['đứng yên tại những vị trí cố định.', 'luôn chuyển động không ngừng.', 'chuyển động càng chậm khi nhiệt độ của chất càng cao.', 'chỉ chuyển động khi chất ở thể khí.'], a: 1, e: 'Các phân tử cấu tạo nên mọi chất luôn chuyển động hỗn loạn không ngừng.' },
+          { n: 2, q: 'Quá trình chuyển từ thể lỏng sang thể rắn được gọi là', o: ['sự hóa hơi.', 'sự nóng chảy.', 'sự đông đặc.', 'sự ngưng tụ.'], a: 2, e: 'Sự chuyển từ thể lỏng sang thể rắn là sự đông đặc.' },
+          { n: 3, q: 'Khi một vật bị nén, kích thước của mỗi phân tử cấu tạo nên vật', o: ['giảm.', 'tăng.', 'bằng không.', 'không đổi.'], a: 3, e: 'Khi nén chỉ làm giảm khoảng cách giữa các phân tử, kích thước từng phân tử không đổi.' },
+          { n: 4, q: 'Nhiệt lượng cần truyền cho một vật có khối lượng m, làm bằng chất có nhiệt dung riêng c, để nhiệt độ của vật tăng thêm ΔT mà vật không chuyển thể là', o: ['Q = mΔT/c', 'Q = mc/ΔT', 'Q = cΔT/m', 'Q = mcΔT'], a: 3, e: 'Công thức tính nhiệt lượng: Q = mcΔT.' },
+          { n: 5, q: 'Nội năng của một vật là', o: ['nhiệt lượng mà vật nhận được trong quá trình truyền nhiệt.', 'tổng động năng và thế năng tương tác của các phân tử cấu tạo nên vật.', 'động năng chuyển động có hướng của vật.', 'tổng động năng và thế năng của vật.'], a: 1, e: 'Nội năng là tổng động năng và thế năng tương tác của các phân tử cấu tạo nên vật.' },
+          { n: 6, q: 'Ở cùng một áp suất, các chất rắn khác nhau nóng chảy ở nhiệt độ', o: ['thường khác nhau.', 'luôn bằng 0 °C.', 'luôn bằng nhau.', 'phụ thuộc khối lượng vật.'], a: 0, e: 'Mỗi chất rắn kết tinh có một nhiệt độ nóng chảy xác định, các chất khác nhau thường khác nhau.' },
+          { n: 7, q: 'Sự sôi là sự hóa hơi xảy ra', o: ['ở nhiệt độ sôi, đồng thời cả trong lòng và trên mặt thoáng của chất lỏng.', 'ở nhiệt độ bất kì, đồng thời cả trong lòng và trên mặt thoáng của chất lỏng.', 'ở nhiệt độ sôi, chỉ trên mặt thoáng của chất lỏng.', 'ở nhiệt độ bất kì, chỉ trên mặt thoáng của chất lỏng.'], a: 0, e: 'Sự sôi xảy ra ở nhiệt độ sôi, đồng thời cả bên trong lòng và trên mặt thoáng chất lỏng.' },
+          { n: 8, q: 'Theo quy ước dấu trong biểu thức ΔU = A + Q của định luật I nhiệt động lực học, khi vật vừa nhận công vừa nhận nhiệt lượng thì', o: ['A > 0 và Q < 0.', 'A < 0 và Q > 0.', 'A < 0 và Q < 0.', 'A > 0 và Q > 0.'], a: 3, e: 'Vật nhận công thì A > 0, vật nhận nhiệt lượng thì Q > 0.' },
+          { n: 9, q: 'Chất rắn có hình dạng và thể tích riêng xác định vì', o: ['các phân tử ở xa nhau, lực tương tác yếu nên chuyển động tự do về mọi phía.', 'các phân tử ở rất gần nhau, lực tương tác mạnh nên chỉ đứng yên tại các vị trí cố định.', 'các phân tử ở gần nhau, lực tương tác mạnh nên chỉ dao động quanh các vị trí cân bằng.', 'các phân tử có kích thước lớn hơn nhiều so với phân tử chất lỏng và chất khí.'], a: 2, e: 'Phân tử chất rắn ở gần nhau, lực tương tác mạnh nên chỉ dao động quanh vị trí cân bằng xác định.' },
+          { n: 10, q: 'Khi giữ nguyên các điều kiện khác, tốc độ bay hơi của một chất lỏng tăng khi', o: ['nhiệt độ của chất lỏng giảm.', 'diện tích mặt thoáng tăng.', 'gió trên mặt thoáng yếu đi.', 'khối lượng chất lỏng tăng.'], a: 1, e: 'Tốc độ bay hơi tăng khi nhiệt độ cao, diện tích mặt thoáng lớn và gió mạnh.' },
+          { n: 11, q: 'Trong khi một khối chất rắn đang nóng chảy, nó vẫn nhận nhiệt lượng nhưng nhiệt độ không đổi. Nhiệt lượng nhận được chủ yếu dùng để', o: ['làm tăng động năng chuyển động nhiệt trung bình của các phân tử trong khối chất.', 'phá vỡ liên kết giữa các phân tử, làm tăng thế năng tương tác giữa chúng.', 'làm tăng cả động năng chuyển động nhiệt trung bình và thế năng tương tác giữa các phân tử.', 'truyền ra môi trường xung quanh nên nội năng của khối chất không thay đổi.'], a: 1, e: 'Khi đang nóng chảy, nhiệt lượng dùng để phá vỡ liên kết mạng tinh thể, làm tăng thế năng tương tác.' },
+          { n: 12, q: 'Khi nhiệt độ của một vật tăng lên mà vật không chuyển thể và thể tích của vật coi như không đổi thì', o: ['kích thước của từng phân tử tăng lên nên nội năng của vật tăng.', 'thể tích của vật không đổi nên nội năng của vật không thay đổi.', 'các phân tử chuyển động nhiệt chậm hơn nên nội năng của vật giảm.', 'các phân tử chuyển động nhiệt nhanh hơn nên nội năng của vật tăng.'], a: 3, e: 'Nhiệt độ tăng làm phân tử chuyển động nhiệt nhanh hơn (động năng tăng), dẫn đến nội năng tăng.' },
+          { n: 13, q: 'Hai vật có nhiệt độ khác nhau được đặt tiếp xúc nhiệt với nhau trong một bình cách nhiệt. Khi hai vật đạt trạng thái cân bằng nhiệt thì', o: ['nhiệt độ của hai vật bằng nhau.', 'nội năng của hai vật bằng nhau.', 'vật có khối lượng lớn hơn có nhiệt độ cao hơn.', 'các phân tử của hai vật ngừng chuyển động.'], a: 0, e: 'Khi cân bằng nhiệt, hai vật có cùng nhiệt độ.' },
+          { n: 14, q: 'Trong thang nhiệt độ Kelvin, nhiệt độ của mọi vật', o: ['không thể nhỏ hơn 0 K.', 'luôn nhỏ hơn 273 K.', 'tỉ lệ thuận với nhiệt độ Celsius của vật.', 'có giá trị bằng nhiệt độ Celsius của vật.'], a: 0, e: '0 K là độ không tuyệt đối, không vật nào có nhiệt độ thấp hơn 0 K.' },
+          { n: 15, q: 'Khi hai vật cọ xát với nhau, nội năng của chúng tăng lên chủ yếu là do', o: ['động năng của hai vật tăng lên trong khi cọ xát.', 'nhiệt lượng từ không khí xung quanh vào hai vật.', 'hai vật thực hiện công lên nhau thông qua lực ma sát.', 'hai vật truyền nhiệt lượng cho nhau qua mặt tiếp xúc.'], a: 2, e: 'Cọ xát là quá trình thực hiện công thông qua lực ma sát làm tăng nội năng.' },
+          { n: 16, q: 'Một khối khí trong xilanh nhận nhiệt lượng từ bên ngoài, không tỏa nhiệt ra ngoài, nhưng nội năng của khối khí không thay đổi. Điều đó chứng tỏ khối khí đã', o: ['không nhận công và cũng không sinh công.', 'nhận công có độ lớn bằng nhiệt lượng nhận được.', 'sinh công có độ lớn bằng nhiệt lượng nhận được.', 'sinh công có độ lớn nhỏ hơn nhiệt lượng nhận được.'], a: 2, e: 'ΔU = A + Q = 0 với Q > 0 suy ra A = -Q < 0, khí sinh công có độ lớn bằng Q.' },
+          { n: 17, q: 'Theo mô hình động học phân tử, khi một chất lỏng hóa hơi thì những phân tử chuyển sang thể hơi đã', o: ['thắng lực hút của các phân tử xung quanh để thoát ra khỏi khối chất lỏng.', 'bị lực hút của các phân tử xung quanh kéo lại gần nhau hơn.', 'co nhỏ kích thước nên dễ thoát ra khỏi khối chất lỏng.', 'ngừng chuyển động nhiệt nên tách ra khỏi khối chất lỏng.'], a: 0, e: 'Các phân tử có động năng đủ lớn thắng lực hút xung quanh để thoát ra ngoài.' },
+          { n: 18, q: 'Hai vật X và Y làm bằng cùng một chất và ở cùng một thể. Nội năng của vật X chắc chắn lớn hơn nội năng của vật Y khi', o: ['vật X có nhiệt độ cao hơn nhưng khối lượng nhỏ hơn vật Y.', 'vật X có khối lượng lớn hơn và nhiệt độ cao hơn vật Y.', 'vật X có khối lượng lớn hơn nhưng nhiệt độ thấp hơn vật Y.', 'vật X có khối lượng nhỏ hơn và nhiệt độ thấp hơn vật Y.'], a: 1, e: 'Cùng chất và thể, khối lượng lớn hơn (nhiều phân tử hơn) và nhiệt độ cao hơn chắc chắn có nội năng lớn hơn.' }
+        ],
+        part2: [
+          {
+            n: 1,
+            q: 'Xét nhiệt hóa hơi riêng L của một chất lỏng ở một nhiệt độ xác định.',
+            items: [
+              { t: 'Nhiệt hóa hơi riêng là nhiệt lượng cần truyền cho 1 kg chất lỏng để nhiệt độ của nó tăng thêm 1 K.', a: false, e: 'Đó là nhiệt dung riêng; nhiệt hóa hơi riêng dùng để hóa hơi hoàn toàn 1 kg chất lỏng.' },
+              { t: 'Nhiệt lượng cần cung cấp để làm hóa hơi hoàn toàn một khối lượng m của chất lỏng đó ở nhiệt độ này là Q = Lm.', a: true, e: 'Đúng theo công thức nhiệt hóa hơi.' },
+              { t: 'Nhiệt hóa hơi riêng của chất lỏng phụ thuộc vào khối lượng của chất lỏng đang xét.', a: false, e: 'Chỉ phụ thuộc bản chất chất lỏng và nhiệt độ.' },
+              { t: 'Khi hơi của chất đó có khối lượng m ngưng tụ hoàn toàn ở nhiệt độ này thì tỏa ra nhiệt lượng Q = Lm.', a: true, e: 'Nhiệt lượng tỏa ra khi ngưng tụ bằng nhiệt lượng thu vào khi hóa hơi ở cùng nhiệt độ.' }
+            ]
+          },
+          {
+            n: 2,
+            q: 'Một lượng khí được chứa trong một xilanh có pit-tông dịch chuyển không ma sát. Truyền nhiệt cho khối khí, khối khí nóng lên và dãn nở, đẩy pit-tông dịch chuyển ra ngoài.',
+            items: [
+              { t: 'Trong quá trình khối khí dãn nở, khoảng cách trung bình giữa các phân tử khí giảm.', a: false, e: 'Thể tích tăng nên khoảng cách trung bình tăng.' },
+              { t: 'Nhiệt độ của khối khí tăng nên động năng chuyển động nhiệt trung bình của các phân tử khí tăng.', a: true, e: 'Động năng trung bình tỉ lệ thuận với nhiệt độ tuyệt đối.' },
+              { t: 'Độ tăng nội năng của khối khí nhỏ hơn nhiệt lượng mà khối khí nhận được.', a: true, e: 'ΔU = Q + A, vì khí sinh công A < 0 nên ΔU < Q.' },
+              { t: 'Nếu pit-tông bị giữ cố định thì khối khí không thể nhận nhiệt lượng từ bên ngoài.', a: false, e: 'Khí vẫn nhận nhiệt qua thành xilanh, toàn bộ nhiệt làm tăng nội năng.' }
+            ]
+          },
+          {
+            n: 3,
+            q: 'Xét sự đông đặc của nước ở áp suất tiêu chuẩn.',
+            items: [
+              { t: 'Sự đông đặc của nước là quá trình thu nhiệt.', a: false, e: 'Đông đặc là quá trình tỏa nhiệt.' },
+              { t: 'Nước đông đặc ở 0 °C.', a: true, e: 'Ở áp suất tiêu chuẩn, nước đông đặc ở 0 °C.' },
+              { t: 'Trong khi nước đang đông đặc, nội năng của hỗn hợp nước và nước đá giảm dù nhiệt độ không đổi.', a: true, e: 'Hỗn hợp tỏa nhiệt nên nội năng giảm do thế năng tương tác giảm.' },
+              { t: 'Khi nước đông đặc, các phân tử nước ngừng chuyển động và đứng yên tại các vị trí cố định.', a: false, e: 'Các phân tử vẫn dao động quanh vị trí cân bằng cố định.' }
+            ]
+          },
+          {
+            n: 4,
+            diagram: 'exp1',
+            q: 'Một nhóm học sinh tìm hiểu mối liên hệ giữa nhiệt lượng cần cung cấp để làm nóng một lượng nước và khối lượng của lượng nước đó. Nhóm học sinh cho rằng: Với cùng một độ tăng nhiệt độ, nhiệt lượng cần cung cấp cho nước tỉ lệ thuận với khối lượng nước. Để kiểm tra nhận định trên, nhóm học sinh dùng nhiệt lượng kế có que khuấy, dây điện trở có công suất P không đổi, nhiệt kế, cân điện tử, đồng hồ bấm giây (hình vẽ) và tiến hành các bước sau: (1) cân một lượng nước có khối lượng m, cho vào nhiệt lượng kế sao cho dây điện trở ngập trong nước, đo nhiệt độ ban đầu của nước; (2) cấp điện cho dây điện trở, khuấy đều và đo thời gian t để nhiệt độ của nước tăng thêm một lượng ΔT xác định; (3) lặp lại các bước trên với các lượng nước có khối lượng gấp đôi, gấp ba khối lượng nước ban đầu, giữ nguyên nhiệt độ ban đầu và độ tăng nhiệt độ ΔT. Bỏ qua nhiệt lượng truyền cho nhiệt lượng kế và môi trường. Kết quả thí nghiệm cho thấy: khi khối lượng nước gấp đôi, gấp ba thì thời gian t để nước tăng thêm ΔT cũng xấp xỉ gấp đôi, gấp ba.',
+            items: [
+              { t: 'Ở bước (2), khi có dòng điện chạy qua dây điện trở, nước nhận nhiệt lượng nên nội năng của nước tăng.', a: true, e: 'Nước nóng lên, nhận nhiệt nên nội năng tăng.' },
+              { t: 'Nếu không bỏ qua nhiệt lượng truyền cho nhiệt lượng kế và môi trường thì nhiệt lượng nước nhận được bằng điện năng mà dây điện trở tiêu thụ.', a: false, e: 'Sẽ nhỏ hơn vì có một phần hao phí ra bình và môi trường.' },
+              { t: 'Nhóm học sinh có thể so sánh thời gian t thay cho so sánh nhiệt lượng nước nhận được giữa các lần đo vì công suất của dây điện trở không đổi.', a: true, e: 'Q = P·t, P không đổi nên Q tỉ lệ thuận với t.' },
+              { t: 'Kết quả thí nghiệm xác nhận nhận định của nhóm học sinh.', a: true, e: 'm tăng 2, 3 lần thì t (tức Q) tăng xấp xỉ 2, 3 lần.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'de2',
+        title: 'Đề số 02',
+        part1: [
+          { n: 1, q: 'Chất ở thể khí có đặc điểm nào sau đây?', o: ['Không có hình dạng và thể tích riêng, dễ bị nén.', 'Có hình dạng và thể tích riêng, rất khó bị nén.', 'Có thể tích riêng nhưng không có hình dạng riêng.', 'Có hình dạng riêng nhưng không có thể tích riêng.'], a: 0, e: 'Chất khí không có hình dạng, thể tích riêng và dễ bị nén.' },
+          { n: 2, q: 'Trong thang nhiệt độ Kelvin, độ lớn của 1 K được xác định dựa vào hai mốc nhiệt độ là', o: ['nhiệt độ điểm ba và nhiệt độ sôi của nước.', 'độ không tuyệt đối và nhiệt độ sôi của nước.', 'nhiệt độ nóng chảy của nước đá và nhiệt độ sôi của nước.', 'độ không tuyệt đối và nhiệt độ điểm ba của nước.'], a: 3, e: 'Hai mốc là 0 K (độ không tuyệt đối) và 273,16 K (điểm ba của nước).' },
+          { n: 3, q: 'Nhiệt lượng là', o: ['số đo độ biến thiên cơ năng của vật trong quá trình thực hiện công.', 'số đo độ biến thiên nội năng của vật trong quá trình truyền nhiệt.', 'tổng động năng và thế năng tương tác của các phân tử cấu tạo nên vật.', 'đại lượng đặc trưng cho mức độ nóng hay lạnh của vật.'], a: 1, e: 'Theo định nghĩa, nhiệt lượng là số đo độ biến thiên nội năng trong quá trình truyền nhiệt.' },
+          { n: 4, q: 'Sự hóa hơi của chất lỏng xảy ra dưới hai hình thức là', o: ['sự nóng chảy và sự đông đặc.', 'sự bay hơi và sự ngưng tụ.', 'sự ngưng tụ và sự sôi.', 'sự bay hơi và sự sôi.'], a: 3, e: 'Hai hình thức hóa hơi là bay hơi và sôi.' },
+          { n: 5, q: 'Định luật I nhiệt động lực học là sự vận dụng định luật bảo toàn', o: ['năng lượng vào các hiện tượng nhiệt.', 'động lượng vào các hiện tượng nhiệt.', 'khối lượng vào các hiện tượng nhiệt.', 'điện tích vào các hiện tượng nhiệt.'], a: 0, e: 'Là sự vận dụng định luật bảo toàn và chuyển hóa năng lượng.' },
+          { n: 6, q: 'Ở cùng một áp suất, nhiệt độ nóng chảy và nhiệt độ đông đặc của cùng một chất', o: ['bằng nhau.', 'khác nhau, nhiệt độ nóng chảy cao hơn.', 'khác nhau, nhiệt độ đông đặc cao hơn.', 'khác nhau và phụ thuộc vào khối lượng của vật.'], a: 0, e: 'Cùng một chất và áp suất, nhiệt độ nóng chảy bằng nhiệt độ đông đặc.' },
+          { n: 7, q: 'Theo mô hình động học phân tử, lực tương tác giữa các phân tử', o: ['chỉ là lực hút và luôn tăng khi khoảng cách giữa chúng tăng.', 'luôn bằng không ở mọi khoảng cách giữa chúng.', 'gồm lực hút và lực đẩy, đáng kể khi các phân tử ở gần nhau.', 'chỉ là lực đẩy và luôn giảm khi khoảng cách giữa chúng giảm.'], a: 2, e: 'Giữa các phân tử có đồng thời lực hút và lực đẩy, đáng kể khi ở gần nhau.' },
+          { n: 8, q: 'Nhiệt nóng chảy riêng của một chất rắn là nhiệt lượng cần cung cấp cho', o: ['1 kg chất đó để nhiệt độ của nó tăng thêm 1 K.', '1 kg chất đó để nó hóa hơi hoàn toàn ở nhiệt độ sôi.', '1 kg chất đó để nó nóng chảy hoàn toàn ở nhiệt độ nóng chảy.', 'một khối chất bất kì để nó nóng chảy hoàn toàn.'], a: 2, e: 'Đúng định nghĩa nhiệt nóng chảy riêng λ.' },
+          { n: 9, q: 'Khi một chất lỏng bay hơi mà không được cung cấp nhiệt lượng, nhiệt độ của phần chất lỏng còn lại giảm vì', o: ['các phân tử có động năng nhỏ thoát ra khỏi mặt thoáng.', 'các phân tử có động năng lớn thoát ra khỏi mặt thoáng.', 'các phân tử ở gần mặt thoáng có kích thước giảm đi.', 'lực tương tác giữa các phân tử còn lại giảm đi.'], a: 1, e: 'Các phân tử có động năng lớn thoát đi làm động năng trung bình phần còn lại giảm.' },
+          { n: 10, q: 'Khi một lượng hơi ngưng tụ thành chất lỏng thì', o: ['các phân tử tách xa nhau hơn và lượng hơi thu nhiệt.', 'các phân tử tiến lại gần nhau hơn và lượng hơi tỏa nhiệt.', 'các phân tử tiến lại gần nhau hơn và lượng hơi thu nhiệt.', 'các phân tử tách xa nhau hơn và lượng hơi tỏa nhiệt.'], a: 1, e: 'Ngưng tụ chuyển từ khí sang lỏng: phân tử gần nhau hơn và tỏa nhiệt.' },
+          { n: 11, q: 'Dùng một lượng nước đá đang tan ở 0 °C hoặc một lượng nước ở 0 °C có cùng khối lượng để làm nguội cùng một vật nóng. Dùng nước đá thì nhiệt độ của vật giảm nhiều hơn vì', o: ['nước đá thu nhiệt để nóng chảy.', 'nước đá đang tan có nhiệt độ dưới 0 °C.', 'nước đá truyền "hơi lạnh" cho vật.', 'nước đá có nhiệt dung riêng lớn.'], a: 0, e: 'Nước đá thu thêm nhiệt lượng để nóng chảy thành nước 0 °C trước khi tăng nhiệt độ.' },
+          { n: 12, q: 'Một hòn bi thép rơi tự do. Bỏ qua sức cản của không khí. Trong khi rơi, nội năng của hòn bi', o: ['tăng vì động năng của hòn bi tăng dần khi rơi.', 'giảm vì thế năng của hòn bi giảm dần khi rơi.', 'giảm vì cơ năng của hòn bi giảm dần khi rơi.', 'không đổi vì nhiệt độ, thể tích của hòn bi không đổi.'], a: 3, e: 'Nội năng không phụ thuộc chuyển động cơ học của cả vật mà phụ thuộc nhiệt độ và thể tích.' },
+          { n: 13, q: 'Khi một vật rắn được nung nóng nhưng chưa nóng chảy, các phân tử của vật', o: ['dao động quanh vị trí cân bằng mạnh hơn.', 'chuyển động tự do về mọi phía.', 'đứng yên tại các vị trí cố định.', 'có kích thước tăng lên.'], a: 0, e: 'Nhiệt độ tăng làm biên độ và tốc độ dao động quanh vị trí cân bằng tăng.' },
+          { n: 14, q: 'Trong trường hợp nào sau đây, nội năng của vật giảm do vật thực hiện công?', o: ['Một vật nhận nhiệt lượng từ một vật nóng hơn.', 'Một vật được cọ xát trên một bề mặt khác.', 'Một lượng khí trong xilanh cách nhiệt dãn nở.', 'Một vật truyền nhiệt lượng cho một vật lạnh hơn.'], a: 2, e: 'Khí dãn nở trong xilanh cách nhiệt (Q = 0) thực hiện công đẩy pit-tông nên nội năng giảm.' },
+          { n: 15, q: 'Nhiệt dung riêng của nước là 4200 J/(kg·K). Điều đó có nghĩa là để', o: ['1 kg nước hóa hơi hoàn toàn cần nhiệt lượng 4200 J.', 'nhiệt độ của 1 kg nước tăng thêm 4200 K cần nhiệt lượng 1 J.', 'nhiệt độ của 1 kg nước tăng thêm 1 K cần nhiệt lượng 4200 J.', 'nhiệt độ của 4200 kg nước tăng thêm 1 K cần nhiệt lượng 1 J.'], a: 2, e: 'Theo định nghĩa nhiệt dung riêng.' },
+          { n: 16, q: 'Hai vật có cùng khối lượng và cùng nhiệt độ nhưng được làm bằng hai chất khác nhau. Nội năng của hai vật', o: ['luôn bằng nhau vì cùng nhiệt độ.', 'luôn bằng nhau vì cùng khối lượng.', 'bằng không vì không truyền nhiệt.', 'có thể khác nhau.'], a: 3, e: 'Khác chất nên số phân tử, cấu trúc và thế năng tương tác khác nhau.' },
+          { n: 17, q: 'Điểm khác nhau cơ bản giữa thực hiện công và truyền nhiệt là', o: ['thực hiện công không làm thay đổi nội năng, truyền nhiệt làm thay đổi nội năng.', 'thực hiện công có sự chuyển hóa năng lượng, truyền nhiệt chỉ có sự truyền nội năng.', 'thực hiện công chỉ làm nội năng tăng, truyền nhiệt chỉ làm nội năng giảm.', 'thực hiện công chỉ xảy ra ở chất khí, truyền nhiệt chỉ xảy ra ở chất rắn.'], a: 1, e: 'Thực hiện công chuyển hóa từ dạng năng lượng khác sang nội năng (và ngược lại), truyền nhiệt chỉ truyền trực tiếp nội năng.' },
+          { n: 18, q: 'Một vật vừa nhận công vừa truyền nhiệt lượng ra môi trường. Nội năng của vật', o: ['chắc chắn tăng vì vật nhận công.', 'có thể tăng, giảm hoặc không đổi.', 'chắc chắn giảm vì vật truyền nhiệt lượng.', 'chắc chắn không đổi vì hai quá trình bù trừ nhau.'], a: 1, e: 'A > 0 và Q < 0 nên ΔU = A + Q có thể dương, âm hoặc bằng 0 tùy độ lớn.' }
+        ],
+        part2: [
+          {
+            n: 1,
+            q: 'Xét cấu trúc của chất theo mô hình động học phân tử.',
+            items: [
+              { t: 'Nhiệt độ của vật càng thấp thì các phân tử cấu tạo nên vật chuyển động nhiệt càng nhanh.', a: false, e: 'Chuyển động càng chậm.' },
+              { t: 'Các chất được cấu tạo từ các hạt riêng biệt là phân tử (hoặc nguyên tử).', a: true, e: 'Nội dung cơ bản của thuyết động học phân tử.' },
+              { t: 'Chất khí dễ bị nén vì khoảng cách giữa các phân tử khí rất lớn so với kích thước của chúng.', a: true, e: 'Có nhiều khoảng trống nên dễ nén.' },
+              { t: 'Khi một chất chuyển từ thể rắn sang thể lỏng, kích thước của từng phân tử tăng lên.', a: false, e: 'Kích thước từng phân tử không đổi.' }
+            ]
+          },
+          {
+            n: 2,
+            q: 'Xét nội năng của một vật.',
+            items: [
+              { t: 'Nội năng của một vật là một dạng năng lượng.', a: true, e: 'Đo bằng jun.' },
+              { t: 'Nội năng của một vật chỉ gồm động năng chuyển động nhiệt của các phân tử cấu tạo nên vật.', a: false, e: 'Còn bao gồm thế năng tương tác giữa các phân tử.' },
+              { t: 'Khi vật chỉ truyền nhiệt lượng cho vật khác mà không thực hiện công thì nội năng của vật tăng.', a: false, e: 'Vật tỏa nhiệt nên nội năng giảm.' },
+              { t: 'Nội năng của một vật có thể thay đổi ngay cả khi nhiệt độ của vật không đổi.', a: true, e: 'Ví dụ khi chất đang nóng chảy hoặc sôi.' }
+            ]
+          },
+          {
+            n: 3,
+            q: 'Xét sự sôi của nước ở áp suất tiêu chuẩn.',
+            items: [
+              { t: 'Ở áp suất tiêu chuẩn, nhiệt độ sôi của nước là 100 °C.', a: true, e: 'Ở áp suất tiêu chuẩn, nước sôi ở 100 °C.' },
+              { t: 'Trong khi sôi, nhiệt độ của nước tăng dần.', a: false, e: 'Trong suốt quá trình sôi, nhiệt độ không đổi.' },
+              { t: 'Nhiệt lượng cung cấp cho nước đang sôi được dùng để chuyển nước thành hơi.', a: true, e: 'Dùng để phá vỡ liên kết và hóa hơi.' },
+              { t: 'Nếu tăng tốc độ cung cấp nhiệt lượng cho nước thì nước sôi ở nhiệt độ cao hơn 100 °C.', a: false, e: 'Chỉ làm nước hóa hơi nhanh hơn, nhiệt độ sôi vẫn là 100 °C.' }
+            ]
+          },
+          {
+            n: 4,
+            diagram: 'exp2',
+            q: 'Một nhóm học sinh tìm hiểu chiều truyền nhiệt khi hai lượng nước có nhiệt độ khác nhau tiếp xúc với nhau qua một thành kim loại mỏng. Nhóm học sinh cho rằng: Nhiệt lượng tự truyền từ lượng nước nóng hơn sang lượng nước lạnh hơn cho đến khi nhiệt độ của chúng bằng nhau. Để kiểm tra nhận định trên, nhóm học sinh dùng một lon nhôm nhỏ có nắp đậy, một cốc thủy tinh lớn có lót xốp cách nhiệt, hai nhiệt kế, que khuấy, đồng hồ bấm giây (hình vẽ) và tiến hành các bước sau: (1) rót nước nóng vào lon nhôm, đậy nắp; rót nước lạnh vào cốc lớn; đặt một nhiệt kế vào nước trong lon, một nhiệt kế vào nước trong cốc; (2) đặt lon nhôm vào giữa cốc lớn sao cho nước lạnh bao quanh thành lon, khuấy nhẹ nước trong cốc và sau mỗi phút ghi số chỉ của hai nhiệt kế. Kết quả thí nghiệm cho thấy: số chỉ của nhiệt kế trong lon giảm dần, số chỉ của nhiệt kế trong cốc tăng dần; đến khi hai nhiệt kế chỉ cùng một giá trị thì số chỉ của cả hai hầu như không thay đổi.',
+            items: [
+              { t: 'Nước nóng trong lon tỏa nhiệt lượng nên nội năng của nó giảm.', a: true, e: 'Tỏa nhiệt làm nội năng giảm.' },
+              { t: 'Khi nước trong lon nguội đi, các phân tử nước trong lon chuyển động nhanh hơn.', a: false, e: 'Nhiệt độ giảm nên phân tử chuyển động chậm hơn.' },
+              { t: 'Khi hai nhiệt kế chỉ cùng một giá trị, hai lượng nước đạt trạng thái cân bằng nhiệt và sự truyền nhiệt giữa chúng dừng lại.', a: true, e: 'Cân bằng nhiệt thì nhiệt độ bằng nhau, không còn truyền nhiệt tổng cộng.' },
+              { t: 'Kết quả thí nghiệm cho thấy nhiệt lượng truyền từ nước lạnh trong cốc sang nước nóng trong lon.', a: false, e: 'Truyền từ nước nóng trong lon sang nước lạnh trong cốc.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'de3',
+        title: 'Đề số 03',
+        part1: [
+          { n: 1, q: 'Theo mô hình động học phân tử, giữa các phân tử cấu tạo nên chất', o: ['không có khoảng cách.', 'luôn có khoảng cách.', 'chỉ có khoảng cách ở thể khí.', 'chỉ có khoảng cách ở thể lỏng và thể khí.'], a: 1, e: 'Giữa các phân tử luôn có khoảng cách.' },
+          { n: 2, q: 'Phát biểu nào sau đây về nội năng là đúng?', o: ['Chỉ những vật nóng mới có nội năng.', 'Mọi vật đều có nội năng.', 'Vật ở 0 °C không có nội năng.', 'Vật đứng yên thì không có nội năng.'], a: 1, e: 'Mọi vật đều được cấu tạo từ các phân tử luôn chuyển động và tương tác nên đều có nội năng.' },
+          { n: 3, q: 'Theo mô hình động học phân tử, nhiệt độ của vật càng cao thì', o: ['các phân tử có kích thước càng lớn.', 'số phân tử của vật càng nhiều.', 'động năng trung bình của phân tử càng lớn.', 'lực tương tác giữa phân tử càng mạnh.'], a: 2, e: 'Nhiệt độ càng cao, phân tử chuyển động càng nhanh nên động năng trung bình càng lớn.' },
+          { n: 4, q: 'Nội năng của một vật phụ thuộc vào', o: ['chỉ nhiệt độ của vật.', 'chỉ thể tích của vật.', 'nhiệt độ và thể tích của vật.', 'độ cao và tốc độ của vật.'], a: 2, e: 'U = f(T, V).' },
+          { n: 5, q: 'Theo định luật I nhiệt động lực học, độ biến thiên nội năng của vật bằng', o: ['tổng công và nhiệt lượng mà vật nhận được.', 'công mà vật nhận được.', 'nhiệt lượng mà vật nhận được.', 'hiệu của công và nhiệt lượng mà vật nhận được.'], a: 0, e: 'ΔU = A + Q.' },
+          { n: 6, q: 'Có thể làm thay đổi nội năng của một vật bằng các cách nào sau đây?', o: ['Chỉ bằng cách thực hiện công.', 'Chỉ bằng cách truyền nhiệt.', 'Thay đổi khối lượng và vận tốc của vật.', 'Thực hiện công và truyền nhiệt.'], a: 3, e: 'Có hai cách: thực hiện công và truyền nhiệt.' },
+          { n: 7, q: 'Trong thang nhiệt độ Celsius, hai nhiệt độ được chọn làm mốc là', o: ['nhiệt độ nóng chảy của nước đá và nhiệt độ sôi của thủy ngân ở áp suất tiêu chuẩn.', 'nhiệt độ đông đặc của thủy ngân và nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn.', 'nhiệt độ nóng chảy của nước đá và nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn.', 'độ không tuyệt đối và nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn.'], a: 2, e: '0 °C (nước đá đang tan) và 100 °C (nước tinh khiết đang sôi) ở áp suất tiêu chuẩn.' },
+          { n: 8, q: 'Lực tương tác giữa các phân tử yếu nhất khi chất ở thể', o: ['rắn.', 'khí.', 'lỏng.', 'rắn và lỏng như nhau.'], a: 1, e: 'Ở thể khí, khoảng cách phân tử rất lớn nên lực tương tác yếu nhất.' },
+          { n: 9, q: 'Khi nước đá nóng chảy thành nước, phát biểu nào sau đây đúng?', o: ['Các phân tử chuyển từ dao động quanh vị trí cân bằng cố định sang dao động quanh vị trí cân bằng không cố định.', 'Các phân tử ngừng dao động và lực tương tác giữa các phân tử nước trở nên bằng không.', 'Các phân tử chuyển từ chuyển động hỗn loạn tự do sang dao động quanh các vị trí cân bằng cố định.', 'Các phân tử vẫn dao động quanh vị trí cân bằng cố định nhưng kích thước của mỗi phân tử tăng lên.'], a: 0, e: 'Chuyển từ rắn (vị trí cân bằng cố định) sang lỏng (vị trí cân bằng có thể di chuyển).' },
+          { n: 10, q: 'Công và nhiệt lượng có điểm chung là', o: ['đều là dạng năng lượng chứa trong vật.', 'đều chỉ làm tăng nội năng của vật.', 'đều có sự chuyển hóa năng lượng.', 'đều là số đo độ biến thiên nội năng.'], a: 3, e: 'Cả công và nhiệt lượng đều là số đo độ biến thiên nội năng trong các quá trình tương ứng.' },
+          { n: 11, q: 'Khi truyền nhiệt lượng cho một khối chất, nhiệt lượng đó', o: ['làm tăng nhiệt độ hoặc làm chất chuyển thể.', 'luôn làm nhiệt độ của chất tăng lên.', 'luôn làm chất chuyển sang thể khác.', 'không làm thay đổi nội năng của chất.'], a: 0, e: 'Nhiệt lượng truyền vào làm vật nóng lên hoặc chuyển thể (nếu đang ở nhiệt độ chuyển thể).' },
+          { n: 12, q: 'Chất rắn rất khó bị nén vì', o: ['các phân tử ở rất gần nhau, khi bị nén lực đẩy giữa chúng tăng mạnh.', 'các phân tử chất rắn có kích thước lớn hơn phân tử chất khí.', 'các phân tử chất rắn đứng yên, không chuyển động.', 'giữa các phân tử chất rắn chỉ có lực hút, không có lực đẩy.'], a: 0, e: 'Khi khoảng cách giảm dưới mức cân bằng, lực đẩy phân tử tăng rất nhanh.' },
+          { n: 13, q: 'Ở nhiệt độ nóng chảy, nhiệt lượng mà 1 kg một chất rắn nhận vào để nóng chảy hoàn toàn bằng nhiệt lượng mà 1 kg chất đó', o: ['nhận vào khi hóa hơi hoàn toàn.', 'tỏa ra khi đông đặc hoàn toàn.', 'tỏa ra khi ngưng tụ hoàn toàn.', 'nhận vào khi tăng thêm 1 K.'], a: 1, e: 'Nóng chảy và đông đặc là hai quá trình ngược nhau ở cùng nhiệt độ, Q = λm.' },
+          { n: 14, q: 'Nhóm quá trình chuyển thể nào sau đây đều tỏa nhiệt?', o: ['Nóng chảy và ngưng tụ.', 'Đông đặc và ngưng tụ.', 'Hóa hơi và ngưng tụ.', 'Nóng chảy và hóa hơi.'], a: 1, e: 'Đông đặc và ngưng tụ đều tỏa nhiệt.' },
+          { n: 15, q: 'Ở 100 °C, so với nội năng của 1 kg nước, nội năng của 1 kg hơi nước', o: ['lớn hơn vì phải nhận nhiệt lượng để hóa hơi.', 'bằng nhau vì có cùng nhiệt độ.', 'nhỏ hơn vì hơi có khối lượng riêng nhỏ hơn.', 'nhỏ hơn vì các phân tử hơi ở xa nhau hơn.'], a: 0, e: 'Để biến thành hơi ở 100 °C, nước phải nhận thêm nhiệt hóa hơi nên nội năng lớn hơn.' },
+          { n: 16, q: 'Khi một lượng chất lỏng hóa hơi hoàn toàn, thể tích của nó tăng lên rất nhiều vì', o: ['số phân tử của chất tăng lên.', 'kích thước mỗi phân tử tăng lên.', 'khối lượng của chất tăng lên.', 'khoảng cách giữa các phân tử tăng mạnh.'], a: 3, e: 'Khoảng cách giữa các phân tử ở thể khí lớn hơn rất nhiều so với thể lỏng.' },
+          { n: 17, q: 'Nhiệt nóng chảy riêng của một chất rắn phụ thuộc vào', o: ['khối lượng của khối chất rắn.', 'nhiệt độ ban đầu của khối chất.', 'thể tích của khối chất rắn.', 'bản chất của chất rắn đó.'], a: 3, e: 'Nhiệt nóng chảy riêng là đại lượng đặc trưng cho bản chất của chất.' },
+          { n: 18, q: 'Nung nóng một lượng khí trong bình kín có thành cứng. Nhiệt lượng khí nhận được', o: ['chuyển hóa hết thành công mà khí sinh ra.', 'truyền hết ra môi trường xung quanh.', 'làm tăng nội năng của khí.', 'làm giảm nội năng của khí.'], a: 2, e: 'Bình thành cứng nên thể tích không đổi (A = 0), suy ra ΔU = Q.' }
+        ],
+        part2: [
+          {
+            n: 1,
+            q: 'Hai vật A và B có nhiệt độ khác nhau, nhiệt độ của A cao hơn nhiệt độ của B, được cho tiếp xúc nhiệt với nhau. Bỏ qua sự trao đổi nhiệt với môi trường.',
+            items: [
+              { t: 'Năng lượng nhiệt truyền từ B sang A.', a: false, e: 'Truyền từ vật nóng A sang vật lạnh B.' },
+              { t: 'Trong quá trình truyền nhiệt, nội năng của A giảm, nội năng của B tăng.', a: true, e: 'A tỏa nhiệt nên giảm, B thu nhiệt nên tăng.' },
+              { t: 'Khi đạt cân bằng nhiệt, nội năng của A bằng nội năng của B.', a: false, e: 'Chỉ nhiệt độ bằng nhau, nội năng chưa chắc bằng nhau.' },
+              { t: 'Nhiệt lượng A tỏa ra bằng nhiệt lượng B thu vào.', a: true, e: 'Theo phương trình cân bằng nhiệt khi bỏ qua trao đổi với môi trường.' }
+            ]
+          },
+          {
+            n: 2,
+            q: 'Xét nhiệt lượng cần truyền cho một vật để nhiệt độ của vật tăng, vật không chuyển thể.',
+            items: [
+              { t: 'Nhiệt lượng này không phụ thuộc vào khối lượng của vật.', a: false, e: 'Q = mcΔT, tỉ lệ thuận với m.' },
+              { t: 'Nhiệt lượng này phụ thuộc vào chất cấu tạo nên vật.', a: true, e: 'Phụ thuộc qua nhiệt dung riêng c.' },
+              { t: 'Với cùng một vật, độ tăng nhiệt độ càng lớn thì nhiệt lượng cần truyền cho vật càng lớn.', a: true, e: 'Q tỉ lệ thuận với ΔT.' },
+              { t: 'Nhiệt lượng này phụ thuộc vào nhiệt độ ban đầu của vật chứ không phụ thuộc vào độ tăng nhiệt độ.', a: false, e: 'Phụ thuộc độ tăng nhiệt độ ΔT.' }
+            ]
+          },
+          {
+            n: 3,
+            q: 'Xét sự sôi của nước khi áp suất trên mặt nước thay đổi.',
+            items: [
+              { t: 'Nhiệt độ sôi của nước phụ thuộc vào áp suất trên mặt nước.', a: true, e: 'Áp suất càng lớn, nhiệt độ sôi càng cao.' },
+              { t: 'Nước chỉ sôi khi áp suất trên mặt nước bằng áp suất khí quyển tiêu chuẩn.', a: false, e: 'Nước có thể sôi ở các áp suất khác nhau với nhiệt độ sôi tương ứng.' },
+              { t: 'Khi áp suất trên mặt nước lớn hơn áp suất khí quyển tiêu chuẩn thì nước sôi ở nhiệt độ cao hơn 100 °C.', a: true, e: 'Ví dụ trong nồi áp suất.' },
+              { t: 'Khi áp suất trên mặt nước giảm thì nhiệt độ sôi của nước tăng.', a: false, e: 'Áp suất giảm thì nhiệt độ sôi giảm.' }
+            ]
+          },
+          {
+            n: 4,
+            diagram: 'exp3',
+            q: 'Một nhóm học sinh tìm hiểu xem có thể làm thay đổi nội năng của nước mà không cần truyền nhiệt cho nước hay không. Nhóm học sinh cho rằng: Có thể làm tăng nội năng của nước bằng cách thực hiện công. Để kiểm tra nhận định trên, nhóm học sinh dùng hai bình giữ nhiệt giống hệt nhau có nắp đậy kín, một nhiệt kế điện tử có độ chia nhỏ (hình vẽ) và tiến hành các bước sau: (1) rót vào mỗi bình cùng một lượng nước lấy từ cùng một bình chứa, đo nhiệt độ ban đầu rồi đậy kín nắp; (2) một học sinh cầm bình thứ nhất lắc thật mạnh và liên tục trong một thời gian khá dài; một học sinh khác cầm bình thứ hai trên tay trong cùng thời gian đó nhưng không lắc; (3) mở nắp và đo ngay nhiệt độ nước trong hai bình. Kết quả thí nghiệm cho thấy: nhiệt độ nước trong bình được lắc tăng lên một chút, còn nhiệt độ nước trong bình không lắc hầu như không đổi.',
+            items: [
+              { t: 'Khi bình thứ nhất được lắc, nước trong bình nhận công.', a: true, e: 'Tay thực hiện công lên nước qua việc lắc bình.' },
+              { t: 'Công của lực ma sát giữa các lớp nước và giữa nước với thành bình làm tăng nội năng của nước.', a: true, e: 'Cơ năng chuyển hóa thành nội năng.' },
+              { t: 'Nhiệt độ của nước trong bình thứ nhất tăng chủ yếu do nước nhận nhiệt lượng từ không khí bên ngoài.', a: false, e: 'Bình cách nhiệt và bình 2 đối chứng không tăng nhiệt độ.' },
+              { t: 'Kết quả thí nghiệm ủng hộ nhận định của nhóm học sinh.', a: true, e: 'Chỉ có bình được lắc tăng nhiệt độ.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'de4',
+        title: 'Đề số 04',
+        part1: [
+          { n: 1, q: 'Theo mô hình động học phân tử, các chất được cấu tạo từ', o: ['một khối liên tục, không có khoảng trống.', 'các hạt liên kết chặt và luôn đứng yên.', 'các hạt chỉ chuyển động khi được nung nóng.', 'các hạt riêng biệt là phân tử hoặc nguyên tử.'], a: 3, e: 'Nội dung thứ nhất của mô hình động học phân tử.' },
+          { n: 2, q: 'Hiện tượng khuếch tán giữa hai chất xảy ra nhanh hơn khi', o: ['nhiệt độ tăng.', 'nhiệt độ giảm.', 'khối lượng chất tăng.', 'thể tích bình giảm.'], a: 0, e: 'Nhiệt độ tăng làm phân tử chuyển động hỗn loạn nhanh hơn.' },
+          { n: 3, q: 'Nhiệt dung riêng của nước đá khác nhiệt dung riêng của nước. Điều đó chứng tỏ nhiệt dung riêng của một chất phụ thuộc vào', o: ['khối lượng của vật.', 'nhiệt độ ban đầu của vật.', 'thời gian truyền nhiệt.', 'thể của chất.'], a: 3, e: 'Cùng là H₂O nhưng thể rắn (nước đá) và thể lỏng (nước) có c khác nhau.' },
+          { n: 4, q: 'Nhiệt độ nóng chảy của một chất rắn là nhiệt độ mà tại đó', o: ['chất rắn bắt đầu bay hơi.', 'chất lỏng bắt đầu sôi.', 'chất rắn ngừng nhận nhiệt.', 'chất rắn chuyển sang thể lỏng.'], a: 3, e: 'Là nhiệt độ chất rắn bắt đầu chuyển sang thể lỏng.' },
+          { n: 5, q: 'Nhiệt độ của một vật là đại lượng', o: ['chỉ phụ thuộc vào khối lượng của vật.', 'đặc trưng cho mức độ nóng, lạnh của vật.', 'luôn bằng nội năng của vật.', 'đo bằng nhiệt lượng mà vật nhận được.'], a: 1, e: 'Nhiệt độ đặc trưng cho mức độ nóng, lạnh của vật.' },
+          { n: 6, q: 'Trong khi một chất lỏng đang đông đặc ở áp suất không đổi, nhiệt độ của chất', o: ['không đổi.', 'tăng dần.', 'giảm dần.', 'giảm rồi tăng.'], a: 0, e: 'Nhiệt độ giữ nguyên suốt quá trình đông đặc.' },
+          { n: 7, q: 'Độ không tuyệt đối là nhiệt độ mà tại đó các phân tử (nguyên tử) của mọi chất có', o: ['động năng chuyển động nhiệt cực đại và thế năng tương tác cực đại.', 'động năng chuyển động nhiệt bằng không và thế năng tương tác tối thiểu.', 'động năng chuyển động nhiệt bằng không và thế năng tương tác cực đại.', 'động năng chuyển động nhiệt cực đại và thế năng tương tác bằng không.'], a: 1, e: 'Định nghĩa chuẩn 0 K trong chương trình Vật lí 12.' },
+          { n: 8, q: 'Sự ngưng tụ là quá trình ngược với', o: ['sự nóng chảy.', 'sự đông đặc.', 'sự hóa hơi.', 'sự dãn nở vì nhiệt.'], a: 2, e: 'Hóa hơi (lỏng → khí), ngưng tụ (khí → lỏng).' },
+          { n: 9, q: 'Sự bay hơi của chất lỏng có thể xảy ra ở mọi nhiệt độ vì', o: ['phân tử chất lỏng luôn đứng yên.', 'lực hút giữa các phân tử bằng không.', 'có phân tử đủ năng lượng để thoát ra.', 'chất lỏng luôn ở nhiệt độ sôi.'], a: 2, e: 'Ở mọi nhiệt độ luôn có một số phân tử có động năng đủ lớn thoát khỏi mặt thoáng.' },
+          { n: 10, q: 'Nhiệt lượng một vật tỏa ra khi nhiệt độ của nó giảm từ T₂ xuống T₁ so với nhiệt lượng vật đó thu vào khi nhiệt độ tăng từ T₁ lên T₂, vật không chuyển thể, thì', o: ['bằng nhau.', 'lớn hơn.', 'nhỏ hơn.', 'lớn hơn hoặc nhỏ hơn.'], a: 0, e: 'Cả hai đều bằng mc(T₂ − T₁).' },
+          { n: 11, q: 'Chất khí luôn chiếm toàn bộ thể tích của bình chứa vì', o: ['các phân tử khí có kích thước rất lớn.', 'các phân tử khí chuyển động hỗn loạn về mọi phía.', 'các phân tử khí đứng yên tại các vị trí cách đều nhau.', 'lực hút giữa các phân tử khí rất mạnh.'], a: 1, e: 'Phân tử khí lực tương tác rất yếu và chuyển động hỗn loạn về mọi phía.' },
+          { n: 12, q: 'Cung cấp nhiệt lượng đều đặn cho một khối nước đá ở −10 °C cho đến khi nước đá tan hết. Trong quá trình này, nhiệt độ của khối chất', o: ['tăng đến 0 °C rồi không đổi.', 'tăng liên tục đến khi tan hết.', 'không đổi rồi tăng dần.', 'luôn không đổi ở −10 °C.'], a: 0, e: 'Tăng từ −10 °C lên 0 °C rồi giữ nguyên 0 °C cho đến khi tan hết.' },
+          { n: 13, q: 'Thả một vật ở nhiệt độ t₁ vào một lượng nước ở nhiệt độ t₂ thấp hơn trong bình cách nhiệt. Bỏ qua sự trao đổi nhiệt với bình và môi trường. Khi có cân bằng nhiệt, nhiệt độ chung t', o: ['lớn hơn t₁.', 'nhỏ hơn t₂.', 'nằm trong khoảng từ t₂ đến t₁.', 'bằng trung bình cộng của t₁ và t₂.'], a: 2, e: 'Vật nóng nguội đi, nước lạnh nóng lên nên t₂ < t < t₁.' },
+          { n: 14, q: 'Để một khối chất lỏng đang ở nhiệt độ đông đặc tiếp tục đông đặc thì cần', o: ['cung cấp thêm nhiệt lượng cho nó.', 'lấy bớt nhiệt lượng của nó.', 'tăng thể tích của khối chất.', 'tăng khối lượng của khối chất.'], a: 1, e: 'Đông đặc là quá trình tỏa nhiệt nên cần lấy bớt nhiệt lượng ra.' },
+          { n: 15, q: 'Nhiệt lượng cần cung cấp để làm nóng chảy hoàn toàn một khối chất rắn ở nhiệt độ nóng chảy phụ thuộc vào', o: ['khối lượng và bản chất của khối chất.', 'chỉ khối lượng của khối chất.', 'chỉ nhiệt độ ban đầu của khối chất.', 'chỉ hình dạng của khối chất.'], a: 0, e: 'Q = λm, phụ thuộc m và bản chất (λ).' },
+          { n: 16, q: 'Thả một viên nước đá vào một lượng nước ấm chứa trong bình cách nhiệt. Nhiệt lượng làm viên nước đá tan được lấy từ', o: ['không khí bên ngoài bình.', 'chính viên nước đá.', 'lượng nước ấm trong bình.', 'thành bình cách nhiệt.'], a: 2, e: 'Bình cách nhiệt nên nước đá nhận nhiệt từ nước ấm.' },
+          { n: 17, q: 'Khi nhiệt độ tăng, hầu hết các vật nở ra. Theo mô hình động học phân tử, nguyên nhân là do', o: ['kích thước của các phân tử tăng.', 'số phân tử của vật tăng lên.', 'các phân tử ngừng dao động.', 'khoảng cách giữa các phân tử tăng.'], a: 3, e: 'Phân tử dao động mạnh hơn làm khoảng cách trung bình giữa chúng tăng.' },
+          { n: 18, q: 'Vật A và vật B đều đang ở trạng thái cân bằng nhiệt với vật C. Khi cho A tiếp xúc nhiệt với B thì', o: ['A truyền nhiệt lượng cho B.', 'không có sự truyền nhiệt giữa A và B.', 'B truyền nhiệt lượng cho A.', 'A và B có nội năng bằng nhau.'], a: 1, e: 'A và B có cùng nhiệt độ với C nên cân bằng nhiệt với nhau.' }
+        ],
+        part2: [
+          {
+            n: 1,
+            q: 'Xét sự nóng chảy và sự hóa hơi của một chất.',
+            items: [
+              { t: 'Sự nóng chảy là quá trình tỏa nhiệt.', a: false, e: 'Là quá trình thu nhiệt.' },
+              { t: 'Sự đông đặc là quá trình chuyển từ thể lỏng sang thể rắn.', a: true, e: 'Đúng định nghĩa.' },
+              { t: 'Khi một chất lỏng hóa hơi, chất đó tỏa nhiệt lượng ra môi trường.', a: false, e: 'Hóa hơi là quá trình thu nhiệt.' },
+              { t: 'Để một chất rắn đang ở nhiệt độ nóng chảy tiếp tục nóng chảy, cần tiếp tục cung cấp nhiệt lượng cho nó.', a: true, e: 'Vì nóng chảy cần thu nhiệt.' }
+            ]
+          },
+          {
+            n: 2,
+            q: 'Một lượng khí chứa trong một xilanh được đậy bằng một pit-tông. Cho khí dãn nở rất nhanh, đẩy pit-tông dịch chuyển một đoạn trong xilanh làm thể tích khí tăng; khí hầu như không kịp trao đổi nhiệt với bên ngoài và nhiệt độ của khí giảm xuống thấp hơn nhiệt độ môi trường. Sau đó, giữ cố định pit-tông.',
+            items: [
+              { t: 'Khi dãn nở, khí sinh công nên A < 0.', a: true, e: 'Theo quy ước dấu, vật thực hiện/sinh công thì A < 0.' },
+              { t: 'Trong khi dãn nở rất nhanh, khí hầu như không trao đổi nhiệt với bên ngoài nên Q ≈ 0.', a: true, e: 'Quá trình gần như đoạn nhiệt.' },
+              { t: 'Sau khi giữ cố định pit-tông, khí nhận nhiệt lượng từ môi trường nên nội năng của khí tăng dần.', a: true, e: 'A = 0, nhiệt độ khí thấp hơn môi trường nên khí nhận nhiệt Q > 0.' },
+              { t: 'Trong khi dãn nở nhanh, nhiệt độ của khí giảm chủ yếu do khí tỏa nhiệt lượng ra môi trường.', a: false, e: 'Giảm chủ yếu do khí sinh công làm giảm nội năng, vì Q ≈ 0.' }
+            ]
+          },
+          {
+            n: 3,
+            q: 'Một vật rơi từ một độ cao xuống mặt đất rồi dừng lại sau va chạm. Coi phần lớn cơ năng của vật chuyển hóa thành nội năng của vật khi va chạm; bỏ qua sự trao đổi nhiệt với môi trường.',
+            items: [
+              { t: 'Nội năng của vật tăng chủ yếu nhờ vật nhận nhiệt lượng từ không khí.', a: false, e: 'Do cơ năng chuyển hóa thành nội năng khi va chạm.' },
+              { t: 'Khi vật rơi, thế năng trọng trường của vật chuyển hóa thành động năng.', a: true, e: 'Vật rơi xuống nhanh dần.' },
+              { t: 'Sau va chạm, nhiệt độ của vật cao hơn một chút so với trước khi rơi.', a: true, e: 'Nội năng tăng nên nhiệt độ tăng nhẹ.' },
+              { t: 'Khi va chạm, nội năng của vật chuyển hóa thành động năng của vật.', a: false, e: 'Ngược lại: động năng chuyển hóa thành nội năng.' }
+            ]
+          },
+          {
+            n: 4,
+            diagram: 'exp4',
+            q: 'Một nhóm học sinh tìm hiểu xem nhiệt dung riêng có phụ thuộc vào chất cấu tạo nên vật hay không. Nhóm học sinh cho rằng: Nhiệt dung riêng của một chất phụ thuộc vào bản chất của chất đó. Để kiểm tra nhận định trên, nhóm học sinh dùng hai nhiệt lượng kế giống nhau có que khuấy, hai dây điện trở giống nhau được cấp điện với cùng công suất, cân điện tử, hai nhiệt kế, đồng hồ bấm giây (hình vẽ) và tiến hành các bước sau: (1) cho nước vào nhiệt lượng kế thứ nhất và dầu ăn có cùng khối lượng vào nhiệt lượng kế thứ hai, cả hai ở cùng nhiệt độ ban đầu; (2) đồng thời cấp điện cho hai dây điện trở, khuấy đều và sau cùng một khoảng thời gian thì so sánh độ tăng nhiệt độ của hai chất lỏng. Kết quả thí nghiệm cho thấy: dầu ăn tăng nhiệt độ nhiều hơn rõ rệt so với nước.',
+            items: [
+              { t: 'Trong cùng thời gian đun, nước và dầu ăn nhận được nhiệt lượng xấp xỉ bằng nhau.', a: true, e: 'Cùng công suất P và cùng thời gian t nên Q = Pt xấp xỉ nhau.' },
+              { t: 'Khi được đun nóng, nội năng của cả nước và dầu ăn đều tăng.', a: true, e: 'Cả hai đều nhận nhiệt lượng.' },
+              { t: 'Với cùng nhiệt lượng nhận vào, dầu ăn tăng nhiệt độ nhiều hơn nước nên nhiệt dung riêng của dầu ăn lớn hơn của nước.', a: false, e: 'c = Q/(mΔT), ΔT lớn hơn thì c nhỏ hơn.' },
+              { t: 'Kết quả thí nghiệm ủng hộ nhận định của nhóm học sinh.', a: true, e: 'Cùng m, Q nhưng ΔT khác nhau chứng tỏ c phụ thuộc bản chất chất.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'de5',
+        title: 'Đề số 05',
+        part1: [
+          { n: 1, q: 'Ở thể rắn, các phân tử', o: ['ở rất xa nhau, chuyển động tự do.', 'sắp xếp có trật tự, liên kết chặt.', 'không tương tác với nhau.', 'chuyển động hỗn loạn về mọi phía.'], a: 1, e: 'Phân tử chất rắn sắp xếp có trật tự, liên kết chặt.' },
+          { n: 2, q: 'Ở thể khí, khoảng cách giữa các phân tử so với kích thước của chúng là', o: ['rất nhỏ.', 'bằng nhau.', 'nhỏ hơn một chút.', 'rất lớn.'], a: 3, e: 'Khoảng cách giữa các phân tử khí rất lớn so với kích thước của chúng.' },
+          { n: 3, q: 'Trong công thức tính nhiệt lượng Q = mcΔT, đại lượng ΔT là', o: ['nhiệt độ ban đầu của vật.', 'nhiệt độ lúc sau của vật.', 'độ biến thiên nhiệt độ của vật.', 'thời gian truyền nhiệt cho vật.'], a: 2, e: 'ΔT = T₂ − T₁ là độ biến thiên nhiệt độ.' },
+          { n: 4, q: 'Một lượng chất ở thể lỏng có', o: ['thể tích xác định, hình dạng theo bình chứa.', 'hình dạng và thể tích đều xác định.', 'hình dạng và thể tích đều theo bình chứa.', 'hình dạng xác định, thể tích theo bình chứa.'], a: 0, e: 'Đặc trưng của chất lỏng.' },
+          { n: 5, q: 'Khi nén mạnh một lượng khí, các phân tử khí ở gần nhau hơn nên lực tương tác giữa chúng', o: ['yếu đi.', 'mạnh lên.', 'bằng không.', 'không đổi.'], a: 1, e: 'Khoảng cách giảm làm lực tương tác phân tử tăng lên.' },
+          { n: 6, q: 'Khi một vật không trao đổi nhiệt lượng với bên ngoài, theo định luật I nhiệt động lực học, độ biến thiên nội năng của vật bằng', o: ['nhiệt lượng mà vật nhận được.', 'không.', 'nội năng ban đầu của vật.', 'công mà vật nhận được.'], a: 3, e: 'Q = 0 suy ra ΔU = A.' },
+          { n: 7, q: 'Thế năng tương tác giữa các phân tử cấu tạo nên vật phụ thuộc vào', o: ['khoảng cách giữa các phân tử.', 'tốc độ chuyển động của phân tử.', 'độ cao của vật so với mặt đất.', 'tốc độ chuyển động của vật.'], a: 0, e: 'Thế năng phân tử phụ thuộc khoảng cách giữa các phân tử (tức thể tích).' },
+          { n: 8, q: 'Biểu thức Q = λm dùng để tính nhiệt lượng', o: ['cần để vật nóng lên thêm 1 K.', 'cần để chất lỏng hóa hơi hoàn toàn.', 'tỏa ra khi vật nguội đi 1 K.', 'cần để chất rắn nóng chảy hoàn toàn.'], a: 3, e: 'Công thức tính nhiệt nóng chảy.' },
+          { n: 9, q: 'Vật X có nội năng lớn hơn nhưng nhiệt độ thấp hơn vật Y. Cho hai vật tiếp xúc nhiệt với nhau thì nhiệt lượng', o: ['truyền từ X sang Y.', 'không truyền giữa hai vật.', 'truyền từ Y sang X.', 'truyền từ vật nặng sang vật nhẹ.'], a: 2, e: 'Nhiệt lượng luôn tự truyền từ vật có nhiệt độ cao hơn (Y) sang vật có nhiệt độ thấp hơn (X).' },
+          { n: 10, q: 'Thả một vật nóng vào một lượng nước lạnh trong bình cách nhiệt. Bỏ qua sự trao đổi nhiệt với bình và môi trường. Trong quá trình trao đổi nhiệt, tổng nội năng của vật và nước', o: ['không đổi.', 'tăng dần.', 'giảm dần.', 'tăng rồi giảm.'], a: 0, e: 'Hệ cô lập nên tổng nội năng được bảo toàn.' },
+          { n: 11, q: 'Nung nóng một đầu của một thanh kim loại thì đầu kia cũng nóng dần lên. Theo mô hình động học phân tử, năng lượng nhiệt được truyền dọc theo thanh là nhờ', o: ['phân tử ở đầu nóng chạy sang đầu lạnh.', 'tương tác giữa các phân tử cạnh nhau.', 'kích thước phân tử ở đầu nóng tăng.', 'không khí truyền nhiệt cho đầu kia.'], a: 1, e: 'Các phân tử dao động mạnh truyền động năng cho phân tử lân cận qua tương tác/va chạm.' },
+          { n: 12, q: 'Ở nhiệt độ nóng chảy và áp suất không đổi, một chất', o: ['có thể đồng thời ở thể rắn và thể lỏng.', 'chỉ có thể tồn tại ở thể rắn.', 'chỉ có thể tồn tại ở thể lỏng.', 'luôn chuyển ngay sang thể khí.'], a: 0, e: 'Ví dụ nước đá đang tan ở 0 °C gồm cả rắn và lỏng.' },
+          { n: 13, q: 'Một khối chất rắn đang nóng chảy trong một bình cách nhiệt. Nếu ngừng cung cấp nhiệt lượng cho khối chất thì', o: ['khối chất tiếp tục nóng chảy hết.', 'nhiệt độ của khối chất tăng lên.', 'sự nóng chảy dừng lại.', 'khối chất chuyển sang thể khí.'], a: 2, e: 'Không còn nhận nhiệt nên không thể tiếp tục nóng chảy.' },
+          { n: 14, q: 'Một vật trượt trên mặt phẳng ngang có ma sát rồi dừng lại. Động năng ban đầu của vật đã chuyển hóa chủ yếu thành', o: ['thế năng trọng trường của vật.', 'nội năng của vật và mặt phẳng.', 'động năng của mặt phẳng.', 'cơ năng của mặt phẳng.'], a: 1, e: 'Ma sát chuyển hóa động năng thành nội năng.' },
+          { n: 15, q: 'Làm lạnh liên tục một lượng hơi nước ở áp suất tiêu chuẩn từ 110 °C xuống −10 °C. Chất đó lần lượt', o: ['đông đặc rồi ngưng tụ.', 'nóng chảy rồi hóa hơi.', 'ngưng tụ rồi đông đặc.', 'chỉ ngưng tụ.'], a: 2, e: 'Ngưng tụ ở 100 °C rồi đông đặc ở 0 °C.' },
+          { n: 16, q: 'Khi đặt một vật lạnh tiếp xúc với một vật nóng hơn, nội năng của vật lạnh tăng là do', o: ['thực hiện công.', 'truyền nhiệt.', 'vật lạnh nhận thêm phân tử của vật nóng.', 'vật lạnh chuyển động nhanh hơn.'], a: 1, e: 'Vật nóng truyền nhiệt sang vật lạnh.' },
+          { n: 17, q: 'Ở cùng một áp suất, nước sôi ở 100 °C còn ethanol sôi ở khoảng 78 °C. Điều đó cho thấy nhiệt độ sôi của chất lỏng', o: ['phụ thuộc vào bản chất chất lỏng.', 'phụ thuộc vào khối lượng chất lỏng.', 'phụ thuộc vào nhiệt lượng cung cấp.', 'như nhau với mọi chất lỏng.'], a: 0, e: 'Các chất lỏng khác nhau có nhiệt độ sôi khác nhau.' },
+          { n: 18, q: 'Thả một viên nước đá ở 0 °C vào một cốc nước cũng ở 0 °C đặt trong bình cách nhiệt hoàn toàn. Sau một thời gian dài,', o: ['viên nước đá tan hết.', 'nước trong cốc đông đặc hết.', 'nhiệt độ nước giảm dưới 0 °C.', 'nước và đá không chuyển thể thêm.'], a: 3, e: 'Cả hai đã cân bằng nhiệt ở 0 °C và bình cách nhiệt nên không trao đổi nhiệt.' }
+        ],
+        part2: [
+          {
+            n: 1,
+            q: 'Xét sự bay hơi của một chất lỏng.',
+            items: [
+              { t: 'Chất lỏng chỉ bay hơi khi nhiệt độ của nó đạt tới nhiệt độ sôi.', a: false, e: 'Bay hơi xảy ra ở mọi nhiệt độ.' },
+              { t: 'Sự hóa hơi xảy ra ở mặt thoáng của chất lỏng là sự bay hơi.', a: true, e: 'Đúng định nghĩa.' },
+              { t: 'Trong cùng điều kiện, các chất lỏng khác nhau bay hơi nhanh, chậm khác nhau.', a: true, e: 'Phụ thuộc bản chất chất lỏng.' },
+              { t: 'Chỉ các phân tử ở sâu trong lòng chất lỏng mới có thể thoát ra ngoài khi chất lỏng bay hơi.', a: false, e: 'Chỉ các phân tử ở mặt thoáng mới thoát ra khi bay hơi.' }
+            ]
+          },
+          {
+            n: 2,
+            q: 'Xét sự ngưng tụ của một chất.',
+            items: [
+              { t: 'Sự ngưng tụ là quá trình ngược với sự hóa hơi.', a: true, e: 'Hơi → lỏng ngược với lỏng → hơi.' },
+              { t: 'Sự ngưng tụ là quá trình thu nhiệt.', a: false, e: 'Ngưng tụ là quá trình tỏa nhiệt.' },
+              { t: 'Hơi của một chất chỉ ngưng tụ được khi nhiệt độ của nó bằng nhiệt độ sôi của chất đó.', a: false, e: 'Ngưng tụ xảy ra ở mọi nhiệt độ khi gặp điều kiện thích hợp.' },
+              { t: 'Khi hơi tiếp xúc với một bề mặt có nhiệt độ đủ thấp, hơi truyền nhiệt lượng cho bề mặt và có thể ngưng tụ.', a: true, e: 'Ví dụ giọt nước đọng bên ngoài cốc nước đá.' }
+            ]
+          },
+          {
+            n: 3,
+            q: 'Xét nhiệt dung riêng của các chất.',
+            items: [
+              { t: 'Các chất khác nhau thường có nhiệt dung riêng khác nhau.', a: true, e: 'Đặc trưng cho từng chất.' },
+              { t: 'Nhiệt dung riêng của một chất là nhiệt lượng cần truyền cho 1 kg chất đó để nhiệt độ tăng thêm 1 K.', a: true, e: 'Đúng định nghĩa.' },
+              { t: 'Nhiệt dung riêng của một chất phụ thuộc vào khối lượng của vật làm bằng chất đó.', a: false, e: 'Không phụ thuộc khối lượng.' },
+              { t: 'Nhiệt dung riêng của một chất là nhiệt lượng chứa trong 1 kg chất đó.', a: false, e: 'Không phải nhiệt lượng chứa trong vật.' }
+            ]
+          },
+          {
+            n: 4,
+            diagram: 'exp5',
+            q: 'Một nhóm học sinh tìm hiểu ảnh hưởng của nhiệt lượng cung cấp đến sự nóng chảy của nước đá. Nhóm học sinh cho rằng: Trong cùng một thời gian, nước đá đang nóng chảy nhận thêm nhiệt lượng thì khối lượng nước đá tan ra lớn hơn. Để kiểm tra nhận định trên, nhóm học sinh dùng hai phễu A và B giống nhau chứa cùng một lượng nước đá đập nhỏ, bên dưới mỗi phễu đặt một cốc hứng nước; trong phễu A có một dây điện trở nối với nguồn điện (hình vẽ). Họ tiến hành các bước sau: (1) để hai phễu trong phòng đến khi nước bắt đầu nhỏ giọt đều thì thay hai cốc hứng khô; (2) bật nguồn cho dây điện trở trong thời gian t rồi tắt nguồn, cân khối lượng nước hứng được ở phễu A là m₁ và ở phễu B là m₂. Kết quả thí nghiệm cho thấy: m₁ lớn hơn m₂.',
+            items: [
+              { t: 'Nước đá trong phễu B tan là nhờ nhận nhiệt lượng từ không khí trong phòng.', a: true, e: 'Không có dây điện trở nên nhận nhiệt từ môi trường.' },
+              { t: 'Nhiệt lượng nước đá nhận vào khi nóng chảy làm tăng nội năng của nó.', a: true, e: 'Tăng thế năng tương tác phân tử.' },
+              { t: 'Trong thời gian bật nguồn, nhiệt lượng do dây điện trở cung cấp làm nhiệt độ của nước đá trong phễu A tăng dần.', a: false, e: 'Nước đá đang nóng chảy nên nhiệt độ giữ nguyên ở 0 °C.' },
+              { t: 'Từ kết quả thí nghiệm có thể kết luận khối lượng nước đá tan ra tỉ lệ thuận với nhiệt lượng cung cấp.', a: false, e: 'Thí nghiệm chỉ so sánh m₁ > m₂, chưa đo định lượng và thay đổi nhiều mức nhiệt lượng nên chỉ kết luận được nhận thêm nhiệt thì tan nhiều hơn, chưa đủ kết luận tỉ lệ thuận.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ (LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'vl12_dongthap_2027_v1';
+    const EXAM_DURATION_SEC = 40 * 60; // 40 phút
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const SUB_LETTERS = ['a', 'b', 'c', 'd'];
+
+    let globalSettings = {
+      mode: 'practice',   // 'practice' | 'exam'
+      timerType: 'up',    // 'up' | 'down'
+      shuffle: false
+    };
+
+    let savedData = {};   // { [examId]: { ans1: {}, ans2: {}, mode, timerType, elapsed, submitted, bestScore, order1, order2 } }
+    let currentExamId = null;
+    let currentState = null;
+    let reviewFilter = 'all'; // 'all' | 'wrong'
+    let retryWrongMode = false;
+    let retrySet1 = null; // Set các số câu gốc Phần I cần làm lại
+    let retrySet2 = null; // Set các số câu gốc Phần II cần làm lại
+    let timerInterval = null;
+    let dialogCallback = null;
+    let toastTimeout = null;
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          savedData = parsed.exams || {};
+          if (parsed.settings) globalSettings = { ...globalSettings, ...parsed.settings };
+        }
+      } catch (e) {
+        savedData = {};
+      }
+    }
+
+    function persistStorage() {
+      try {
+        if (currentExamId && currentState) {
+          savedData[currentExamId] = currentState;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings: globalSettings,
+          exams: savedData
+        }));
+      } catch (e) {}
+    }
+
+    function getExam(id) {
+      return EXAMS.find(e => e.id === id);
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function createFreshExamState(examId) {
+      const exam = getExam(examId);
+      const prevBest = savedData[examId]?.bestScore ?? null;
+      const baseOrder1 = exam.part1.map((_, i) => i);
+      const baseOrder2 = exam.part2.map((_, i) => i);
+      return {
+        ans1: {}, // { [q.n]: 0|1|2|3 }
+        ans2: {}, // { [q.n]: { 0: true|false, 1: ..., 2: ..., 3: ... } }
+        mode: globalSettings.mode,
+        timerType: globalSettings.timerType,
+        elapsed: 0,
+        submitted: false,
+        bestScore: prevBest,
+        order1: globalSettings.shuffle ? shuffleArray(baseOrder1) : baseOrder1,
+        order2: globalSettings.shuffle ? shuffleArray(baseOrder2) : baseOrder2
+      };
+    }
+
+    /* =========================================================================
+       4. TÍNH ĐIỂM & TIỆN ÍCH
+       ========================================================================= */
+    function formatScore(num) {
+      return num.toFixed(2).replace('.', ',');
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function calcPart2QuestionScore(correctCount) {
+      if (correctCount === 1) return 0.1;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 4) return 1.0;
+      return 0;
+    }
+
+    function countDone(exam, state) {
+      if (!state) return 0;
+      let done = 0;
+      exam.part1.forEach(q => {
+        if (state.ans1[q.n] !== undefined) done++;
+      });
+      exam.part2.forEach(q => {
+        const sub = state.ans2[q.n];
+        if (sub && [0, 1, 2, 3].every(i => sub[i] !== undefined)) done++;
+      });
+      return done;
+    }
+
+    function calculateResults(exam, state) {
+      let p1Correct = 0;
+      exam.part1.forEach(q => {
+        if (state.ans1[q.n] === q.a) p1Correct++;
+      });
+      const p1Score = p1Correct * 0.25;
+
+      let p2ItemsCorrect = 0;
+      let p2Score = 0;
+      exam.part2.forEach(q => {
+        const sub = state.ans2[q.n] || {};
+        let c = 0;
+        q.items.forEach((it, idx) => {
+          if (sub[idx] === it.a) c++;
+        });
+        p2ItemsCorrect += c;
+        p2Score += calcPart2QuestionScore(c);
+      });
+
+      const total = Math.round((p1Score + p2Score) * 100) / 100;
+      return { p1Correct, p1Score, p2ItemsCorrect, p2Score, total };
+    }
+
+    function isPart2QuestionWrong(q, state) {
+      const sub = state.ans2[q.n] || {};
+      return q.items.some((it, idx) => sub[idx] !== it.a);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openDialog(title, message, onConfirm, confirmText = 'Đồng ý', showCancel = true) {
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      const btnConfirm = document.getElementById('dialog-confirm');
+      const btnCancel = document.getElementById('dialog-cancel');
+      btnConfirm.textContent = confirmText;
+      btnCancel.classList.toggle('hidden', !showCancel);
+      dialogCallback = onConfirm;
+      btnConfirm.onclick = () => {
+        closeDialog();
+        if (dialogCallback) dialogCallback();
+      };
+      document.getElementById('dialog-modal').classList.remove('hidden');
+    }
+
+    function closeDialog() {
+      document.getElementById('dialog-modal').classList.add('hidden');
+      dialogCallback = null;
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('vl12_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    /* =========================================================================
+       5. MÀN HÌNH CHỌN ĐỀ (HOME)
+       ========================================================================= */
+    function setGlobalSetting(key, val) {
+      globalSettings[key] = val;
+      persistStorage();
+      renderGlobalSettings();
+    }
+
+    function toggleShuffle() {
+      globalSettings.shuffle = !globalSettings.shuffle;
+      persistStorage();
+      renderGlobalSettings();
+    }
+
+    function renderGlobalSettings() {
+      const activeCls = ['bg-white', 'dark:bg-slate-900', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm'];
+      const idleCls = ['text-slate-600', 'dark:text-slate-400'];
+
+      const setBtn = (id, active) => {
+        const el = document.getElementById(id);
+        el.classList.remove(...activeCls, ...idleCls);
+        el.classList.add(...(active ? activeCls : idleCls));
+      };
+
+      setBtn('opt-mode-practice', globalSettings.mode === 'practice');
+      setBtn('opt-mode-exam', globalSettings.mode === 'exam');
+      document.getElementById('opt-mode-desc').textContent =
+        globalSettings.mode === 'practice'
+          ? 'Chọn đáp án là chấm ngay kèm giải thích.'
+          : 'Ẩn đáp án khi làm, bấm Nộp bài mới chấm điểm.';
+
+      setBtn('opt-timer-up', globalSettings.timerType === 'up');
+      setBtn('opt-timer-down', globalSettings.timerType === 'down');
+
+      const sw = document.getElementById('shuffle-switch');
+      const knob = document.getElementById('shuffle-knob');
+      if (globalSettings.shuffle) {
+        sw.classList.replace('bg-slate-300', 'bg-brand-600');
+        sw.classList.replace('dark:bg-slate-600', 'bg-brand-600');
+        knob.classList.add('translate-x-4');
+      } else {
+        sw.classList.remove('bg-brand-600');
+        sw.classList.add('bg-slate-300', 'dark:bg-slate-600');
+        knob.classList.remove('translate-x-4');
+      }
+    }
+
+    function renderHome() {
+      renderGlobalSettings();
+      const grid = document.getElementById('exam-grid');
+      grid.innerHTML = EXAMS.map(exam => {
+        const st = savedData[exam.id];
+        const done = countDone(exam, st);
+        const pct = Math.round((done / 22) * 100);
+        const best = st && st.bestScore !== null && st.bestScore !== undefined
+          ? `${formatScore(st.bestScore)} / 8,5`
+          : 'Chưa có';
+        const isStarted = st && (done > 0 || Object.keys(st.ans2 || {}).length > 0 || st.elapsed > 0);
+        const isSubmitted = st && st.submitted;
+
+        let btnText = 'Làm bài';
+        let btnCls = 'bg-brand-600 hover:bg-brand-700 text-white';
+        if (isSubmitted) {
+          btnText = 'Xem lại / Làm lại';
+          btnCls = 'bg-emerald-600 hover:bg-emerald-700 text-white';
+        } else if (isStarted) {
+          btnText = 'Tiếp tục';
+          btnCls = 'bg-indigo-600 hover:bg-indigo-700 text-white';
+        }
+
+        return `
+          <div class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md hover:border-brand-300 dark:hover:border-brand-700 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                  ${exam.title}
+                </span>
+                ${isSubmitted
+                  ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Đã nộp</span>'
+                  : (isStarted ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${st.mode === 'exam' ? 'Thi thử' : 'Luyện tập'}</span>` : '')}
+              </div>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">Sở GD&amp;ĐT Đồng Tháp</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-4">Đề thi thử TN 2027 • Môn Vật Lí (Phần I &amp; II)</p>
+
+              <!-- Tiến độ -->
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Tiến độ</span>
+                <span class="font-bold text-slate-800 dark:text-slate-200">${done}/22 câu</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3">
+                <div class="h-full rounded-full ${isSubmitted ? 'bg-emerald-500' : 'bg-brand-600'} transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+
+              <!-- Điểm cao nhất -->
+              <div class="flex items-center justify-between text-xs py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 mb-4">
+                <span class="text-slate-500 dark:text-slate-400">Điểm cao nhất</span>
+                <span class="font-extrabold text-brand-600 dark:text-brand-400">${best}</span>
+              </div>
+            </div>
+
+            <button onclick="openExam('${exam.id}')" class="w-full py-2.5 px-4 rounded-xl font-bold text-sm shadow-sm transition active:scale-[0.98] ${btnCls}">
+              ${btnText}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function goHome() {
+      stopTimer();
+      persistStorage();
+      currentExamId = null;
+      currentState = null;
+      retryWrongMode = false;
+      reviewFilter = 'all';
+
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-home').classList.remove('hidden');
+      document.getElementById('btn-back-home').classList.add('hidden');
+      document.getElementById('header-timer').classList.add('hidden');
+      document.getElementById('header-timer').classList.remove('flex');
+      document.getElementById('btn-header-submit').classList.add('hidden');
+      document.getElementById('btn-mobile-nav').classList.add('hidden');
+      document.getElementById('header-title').textContent = 'Ôn Thi Vật Lí 12';
+      document.getElementById('header-subtitle').textContent = 'Sở GD&ĐT Đồng Tháp • 2027';
+
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function handleBackHome() {
+      goHome();
+    }
+
+    /* =========================================================================
+       6. MÀN HÌNH LÀM BÀI (QUIZ)
+       ========================================================================= */
+    function openExam(examId) {
+      const exam = getExam(examId);
+      currentExamId = examId;
+      retryWrongMode = false;
+      retrySet1 = null;
+      retrySet2 = null;
+      reviewFilter = 'all';
+
+      if (savedData[examId]) {
+        currentState = savedData[examId];
+        // Đảm bảo tương thích nếu thiếu order
+        if (!currentState.order1) currentState.order1 = exam.part1.map((_, i) => i);
+        if (!currentState.order2) currentState.order2 = exam.part2.map((_, i) => i);
+      } else {
+        currentState = createFreshExamState(examId);
+      }
+
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      document.getElementById('btn-back-home').classList.remove('hidden');
+      document.getElementById('header-timer').classList.remove('hidden');
+      document.getElementById('header-timer').classList.add('flex');
+      document.getElementById('btn-mobile-nav').classList.remove('hidden');
+      document.getElementById('header-title').textContent = `${exam.title} — Vật Lí 12`;
+      document.getElementById('header-subtitle').textContent = 'Sở GD&ĐT Đồng Tháp • 2027';
+
+      renderQuiz();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      if (currentState.submitted) return;
+      timerInterval = setInterval(() => {
+        currentState.elapsed++;
+        updateTimerDisplay();
+        if (currentState.elapsed % 5 === 0) persistStorage();
+        if (currentState.mode === 'exam' && currentState.timerType === 'down' && currentState.elapsed >= EXAM_DURATION_SEC) {
+          stopTimer();
+          showToast('Đã hết thời gian 40 phút! Hệ thống tự động nộp bài.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const textEl = document.getElementById('timer-text');
+      const wrapEl = document.getElementById('header-timer');
+      if (currentState.mode === 'exam' && currentState.timerType === 'down') {
+        const rem = Math.max(0, EXAM_DURATION_SEC - currentState.elapsed);
+        textEl.textContent = formatTime(rem);
+        if (rem <= 300 && !currentState.submitted) {
+          wrapEl.classList.add('text-red-600', 'dark:text-red-400', 'border-red-300', 'dark:border-red-800');
+        } else {
+          wrapEl.classList.remove('text-red-600', 'dark:text-red-400', 'border-red-300', 'dark:border-red-800');
+        }
+      } else {
+        textEl.textContent = formatTime(currentState.elapsed);
+        wrapEl.classList.remove('text-red-600', 'dark:text-red-400', 'border-red-300', 'dark:border-red-800');
+      }
+    }
+
+    function toggleCurrentExamMode() {
+      if (currentState.submitted) return;
+      const next = currentState.mode === 'practice' ? 'exam' : 'practice';
+      currentState.mode = next;
+      persistStorage();
+      updateTimerDisplay();
+      renderQuiz();
+      showToast(next === 'practice' ? 'Đã chuyển sang chế độ Luyện tập (chấm ngay)' : 'Đã chuyển sang chế độ Thi thử (ẩn đáp án)');
+    }
+
+    function selectPart1(qNum, optIdx) {
+      if (currentState.submitted) return;
+      if (currentState.mode === 'practice' && currentState.ans1[qNum] !== undefined) return; // Khóa khi đã chấm ngay
+      currentState.ans1[qNum] = optIdx;
+      persistStorage();
+      renderQuiz();
+    }
+
+    function selectPart2(qNum, subIdx, val) {
+      if (currentState.submitted) return;
+      if (!currentState.ans2[qNum]) currentState.ans2[qNum] = {};
+      if (currentState.mode === 'practice' && currentState.ans2[qNum][subIdx] !== undefined) return; // Khóa ý đã chấm ngay
+      currentState.ans2[qNum][subIdx] = val;
+      persistStorage();
+      renderQuiz();
+    }
+
+    function requestSubmit() {
+      const exam = getExam(currentExamId);
+      const done = countDone(exam, currentState);
+      if (done < 22) {
+        openDialog(
+          'Nộp bài ngay?',
+          `Bạn mới hoàn thành ${done}/22 câu. Các câu hoặc ý chưa chọn sẽ không có điểm. Bạn có chắc muốn nộp bài không?`,
+          submitExam,
+          'Nộp bài'
+        );
+      } else {
+        openDialog(
+          'Xác nhận nộp bài',
+          'Bạn đã hoàn thành tất cả 22 câu. Bấm Nộp bài để xem điểm chi tiết và lời giải.',
+          submitExam,
+          'Nộp bài'
+        );
+      }
+    }
+
+    function submitExam() {
+      stopTimer();
+      const exam = getExam(currentExamId);
+      currentState.submitted = true;
+      const res = calculateResults(exam, currentState);
+      if (currentState.bestScore === null || res.total > currentState.bestScore) {
+        currentState.bestScore = res.total;
+      }
+      persistStorage();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function requestResetExam() {
+      openDialog(
+        'Làm lại từ đầu?',
+        'Toàn bộ đáp án hiện tại và thời gian của đề này sẽ được đặt lại. Điểm cao nhất vẫn được giữ nguyên.',
+        () => {
+          currentState = createFreshExamState(currentExamId);
+          retryWrongMode = false;
+          retrySet1 = null;
+          retrySet2 = null;
+          reviewFilter = 'all';
+          persistStorage();
+          renderQuiz();
+          startTimer();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        'Làm lại'
+      );
+    }
+
+    function startRetryWrong() {
+      const exam = getExam(currentExamId);
+      const w1 = new Set();
+      const w2 = new Set();
+      exam.part1.forEach(q => {
+        if (currentState.ans1[q.n] !== q.a) w1.add(q.n);
+      });
+      exam.part2.forEach(q => {
+        if (isPart2QuestionWrong(q, currentState)) w2.add(q.n);
+      });
+      if (w1.size === 0 && w2.size === 0) {
+        showToast('Chúc mừng! Bạn không có câu nào sai.');
+        return;
+      }
+      // Xóa đáp án của các câu sai để làm lại
+      w1.forEach(n => delete currentState.ans1[n]);
+      w2.forEach(n => delete currentState.ans2[n]);
+      currentState.submitted = false;
+      currentState.mode = 'practice';
+      retryWrongMode = true;
+      retrySet1 = w1;
+      retrySet2 = w2;
+      reviewFilter = 'all';
+      persistStorage();
+      renderQuiz();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đang làm lại ${w1.size} câu Phần I và ${w2.size} câu Phần II bị sai.`);
+    }
+
+    function setReviewFilter(f) {
+      reviewFilter = f;
+      renderQuiz();
+    }
+
+    function scrollToQuestion(domId) {
+      closeMobileNav();
+      const el = document.getElementById(domId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function openMobileNav() {
+      document.getElementById('mobile-nav-modal').classList.remove('hidden');
+    }
+    function closeMobileNav() {
+      document.getElementById('mobile-nav-modal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       7. RENDER GIAO DIỆN CÂU HỎI & BẢNG ĐIỀU HƯỚNG
+       ========================================================================= */
+    function renderQuiz() {
+      const exam = getExam(currentExamId);
+      const st = currentState;
+      const done = countDone(exam, st);
+      const isPractice = st.mode === 'practice';
+      const isSubmitted = st.submitted;
+
+      // Thanh trạng thái
+      document.getElementById('quiz-mode-badge').textContent = isPractice ? 'Luyện tập (Chấm ngay)' : 'Thi thử (Nộp mới chấm)';
+      document.getElementById('quiz-progress-text').textContent = `Đã làm: ${done}/22 câu`;
+      document.getElementById('quiz-retry-badge').classList.toggle('hidden', !retryWrongMode);
+      document.getElementById('btn-switch-mode').classList.toggle('hidden', isSubmitted);
+      document.getElementById('btn-header-submit').classList.toggle('hidden', isSubmitted);
+      document.getElementById('bottom-submit-wrap').classList.toggle('hidden', isSubmitted);
+
+      // Thẻ kết quả
+      const resCard = document.getElementById('result-card');
+      if (isSubmitted) {
+        const res = calculateResults(exam, st);
+        resCard.classList.remove('hidden');
+        document.getElementById('result-title').textContent = `Hoàn thành ${exam.title}`;
+        document.getElementById('result-time').textContent = `Thời gian làm bài: ${formatTime(st.elapsed)}`;
+        document.getElementById('result-score').textContent = formatScore(res.total);
+        document.getElementById('res-p1-count').textContent = `${res.p1Correct} / 18`;
+        document.getElementById('res-p1-score').textContent = `${formatScore(res.p1Score)}đ`;
+        document.getElementById('res-p2-count').textContent = `${res.p2ItemsCorrect} / 16`;
+        document.getElementById('res-p2-score').textContent = `${formatScore(res.p2Score)}đ`;
+
+        const activeF = ['bg-white', 'dark:bg-slate-900', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm'];
+        const idleF = ['text-slate-600', 'dark:text-slate-400'];
+        const fAll = document.getElementById('filter-all');
+        const fWrong = document.getElementById('filter-wrong');
+        fAll.classList.remove(...activeF, ...idleF);
+        fWrong.classList.remove(...activeF, ...idleF);
+        fAll.classList.add(...(reviewFilter === 'all' ? activeF : idleF));
+        fWrong.classList.add(...(reviewFilter === 'wrong' ? activeF : idleF));
+      } else {
+        resCard.classList.add('hidden');
+      }
+
+      // Render Phần I
+      let p1VisibleCount = 0;
+      const p1Html = st.order1.map(idx => {
+        const q = exam.part1[idx];
+        if (retryWrongMode && !retrySet1.has(q.n)) return '';
+        const userAns = st.ans1[q.n];
+        const isCorrect = userAns === q.a;
+        if (isSubmitted && reviewFilter === 'wrong' && isCorrect) return '';
+        p1VisibleCount++;
+
+        const reveal = isSubmitted || (isPractice && userAns !== undefined);
+
+        const optsHtml = q.o.map((optText, oIdx) => {
+          const isSelected = userAns === oIdx;
+          const isRightOpt = q.a === oIdx;
+
+          let cls = 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/70';
+          let badgeCls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+
+          if (reveal) {
+            if (isRightOpt) {
+              cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 dark:border-emerald-600 text-emerald-900 dark:text-emerald-100';
+              badgeCls = 'bg-emerald-500 text-white';
+            } else if (isSelected && !isRightOpt) {
+              cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-600 text-rose-900 dark:text-rose-100';
+              badgeCls = 'bg-rose-500 text-white';
+            } else {
+              cls = 'border-slate-200 dark:border-slate-800 opacity-70';
+            }
+          } else if (isSelected) {
+            cls = 'border-brand-600 bg-brand-50 dark:bg-brand-950/40 dark:border-brand-500 text-brand-950 dark:text-brand-100';
+            badgeCls = 'bg-brand-600 text-white';
+          }
+
+          return `
+            <button onclick="selectPart1(${q.n}, ${oIdx})" class="w-full text-left flex items-start gap-3 p-3 sm:p-3.5 rounded-xl border-2 transition ${cls} ${reveal ? 'cursor-default' : 'active:scale-[0.99]'}">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${badgeCls}">
+                ${LETTERS[oIdx]}
+              </span>
+              <span class="text-sm sm:text-[15px] leading-relaxed">${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article id="q-p1-${q.n}" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <p class="text-sm sm:text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">
+                <strong class="text-brand-600 dark:text-brand-400">Câu ${q.n}:</strong> ${q.q}
+              </p>
+              ${reveal ? (isCorrect
+                ? '<span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">+0,25đ</span>'
+                : '<span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Sai</span>') : ''}
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${optsHtml}
+            </div>
+            ${reveal ? `
+              <div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong class="text-brand-600 dark:text-brand-400">Giải thích:</strong> ${q.e}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('part1-container').innerHTML = p1Html;
+      document.getElementById('section-part1').classList.toggle('hidden', p1VisibleCount === 0);
+
+      // Render Phần II
+      let p2VisibleCount = 0;
+      const p2Html = st.order2.map(idx => {
+        const q = exam.part2[idx];
+        if (retryWrongMode && !retrySet2.has(q.n)) return '';
+        if (isSubmitted && reviewFilter === 'wrong' && !isPart2QuestionWrong(q, st)) return '';
+        p2VisibleCount++;
+
+        const subAns = st.ans2[q.n] || {};
+        let correctCount = 0;
+        let answeredCount = 0;
+        q.items.forEach((it, sIdx) => {
+          if (subAns[sIdx] !== undefined) {
+            answeredCount++;
+            if (subAns[sIdx] === it.a) correctCount++;
+          }
+        });
+        const showQScore = isSubmitted || (isPractice && answeredCount === 4);
+        const qScore = calcPart2QuestionScore(correctCount);
+
+        const itemsHtml = q.items.map((it, sIdx) => {
+          const uVal = subAns[sIdx];
+          const reveal = isSubmitted || (isPractice && uVal !== undefined);
+          const isRight = uVal === it.a;
+
+          const btnStyle = (targetVal) => {
+            const selected = uVal === targetVal;
+            const correctBtn = it.a === targetVal;
+            if (reveal) {
+              if (correctBtn) return 'bg-emerald-500 text-white border-emerald-500';
+              if (selected && !correctBtn) return 'bg-rose-500 text-white border-rose-500';
+              return 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 opacity-60';
+            }
+            if (selected) return 'bg-brand-600 text-white border-brand-600 shadow-sm';
+            return 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+          };
+
+          return `
+            <div class="p-3 sm:p-3.5 rounded-xl border ${reveal ? (isRight ? 'border-emerald-200 bg-emerald-50/40 dark:border-emerald-900 dark:bg-emerald-950/20' : 'border-rose-200 bg-rose-50/40 dark:border-rose-900 dark:bg-rose-950/20') : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30'}">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <p class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 flex-1">
+                  <strong class="text-slate-900 dark:text-white">${SUB_LETTERS[sIdx]})</strong> ${it.t}
+                </p>
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-start">
+                  <button onclick="selectPart2(${q.n}, ${sIdx}, true)" class="min-w-[68px] py-1.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition ${btnStyle(true)} ${reveal ? 'cursor-default' : 'active:scale-95'}">
+                    Đúng
+                  </button>
+                  <button onclick="selectPart2(${q.n}, ${sIdx}, false)" class="min-w-[68px] py-1.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition ${btnStyle(false)} ${reveal ? 'cursor-default' : 'active:scale-95'}">
+                    Sai
+                  </button>
+                </div>
+              </div>
+              ${reveal ? `
+                <div class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <strong class="${isRight ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isRight ? 'Chính xác' : `Chưa đúng (Đáp án: ${it.a ? 'Đúng' : 'Sai'})`}:</strong> ${it.e}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article id="q-p2-${q.n}" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <p class="text-sm sm:text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100">
+                <strong class="text-brand-600 dark:text-brand-400">Câu ${q.n}:</strong> ${q.q}
+              </p>
+              ${showQScore ? `
+                <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg ${correctCount === 4 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : (correctCount > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300')}">
+                  ${correctCount}/4 ý (+${formatScore(qScore)}đ)
+                </span>
+              ` : ''}
+            </div>
+            ${q.diagram ? `
+              <div class="my-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                ${DIAGRAMS[q.diagram]}
+              </div>
+            ` : ''}
+            <div class="space-y-2.5">
+              ${itemsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('part2-container').innerHTML = p2Html;
+      document.getElementById('section-part2').classList.toggle('hidden', p2VisibleCount === 0);
+
+      // Render bảng điều hướng (Desktop & Mobile)
+      renderNavigator(exam, st, isPractice, isSubmitted);
+    }
+
+    function renderNavigator(exam, st, isPractice, isSubmitted) {
+      const p1Btns = st.order1.map(idx => {
+        const q = exam.part1[idx];
+        const hidden = (retryWrongMode && !retrySet1.has(q.n));
+        if (hidden) return '';
+        const u = st.ans1[q.n];
+        const reveal = isSubmitted || (isPractice && u !== undefined);
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        if (reveal) {
+          cls = (u === q.a) ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        } else if (u !== undefined) {
+          cls = 'bg-brand-600 text-white';
+        }
+        return `<button onclick="scrollToQuestion('q-p1-${q.n}')" class="h-9 rounded-lg text-xs font-bold transition active:scale-95 ${cls}">${q.n}</button>`;
+      }).join('');
+
+      const p2Btns = st.order2.map(idx => {
+        const q = exam.part2[idx];
+        const hidden = (retryWrongMode && !retrySet2.has(q.n));
+        if (hidden) return '';
+        const sub = st.ans2[q.n] || {};
+        let c = 0, a = 0;
+        q.items.forEach((it, i) => {
+          if (sub[i] !== undefined) { a++; if (sub[i] === it.a) c++; }
+        });
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        if (isSubmitted || (isPractice && a === 4)) {
+          if (c === 4) cls = 'bg-emerald-500 text-white';
+          else if (c > 0) cls = 'bg-amber-500 text-white';
+          else cls = 'bg-rose-500 text-white';
+        } else if (a === 4) {
+          cls = 'bg-brand-600 text-white';
+        } else if (a > 0) {
+          cls = 'bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 border border-brand-400';
+        }
+        return `<button onclick="scrollToQuestion('q-p2-${q.n}')" class="h-9 rounded-lg text-xs font-bold transition active:scale-95 ${cls}">Câu ${q.n}</button>`;
+      }).join('');
+
+      const html = `
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Danh sách câu hỏi</h4>
+        ${p1Btns ? `
+          <div class="mb-4">
+            <div class="text-xs font-bold mb-2 text-slate-700 dark:text-slate-300">Phần I (1–18)</div>
+            <div class="grid grid-cols-6 gap-1.5">${p1Btns}</div>
+          </div>
+        ` : ''}
+        ${p2Btns ? `
+          <div class="mb-4">
+            <div class="text-xs font-bold mb-2 text-slate-700 dark:text-slate-300">Phần II (Đúng/Sai)</div>
+            <div class="grid grid-cols-2 gap-1.5">${p2Btns}</div>
+          </div>
+        ` : ''}
+        <div class="grid grid-cols-2 gap-y-1.5 gap-x-2 text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span>Chưa làm</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Đã làm</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Đúng</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Sai</div>
+        </div>
+        ${!isSubmitted ? `
+          <button onclick="closeMobileNav(); requestSubmit();" class="mt-4 w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition active:scale-95">
+            Nộp bài
+          </button>
+        ` : `
+          <button onclick="closeMobileNav(); requestResetExam();" class="mt-4 w-full py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold transition active:scale-95">
+            Làm lại từ đầu
+          </button>
+        `}
+      `;
+
+      document.getElementById('desktop-nav-content').innerHTML = html;
+      document.getElementById('mobile-nav-content').innerHTML = html;
+    }
+
+    /* =========================================================================
+       8. KHỞI CHẠY ỨNG DỤNG
+       ========================================================================= */
+    loadStorage();
+    renderHome();
+  </script>
+</body>
+</html>
